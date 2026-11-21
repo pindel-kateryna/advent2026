@@ -692,3 +692,22 @@ body.gift-scroll-locked{position:fixed;top:var(--calendar-top,0px);left:0;right:
 @keyframes mouse22-peek{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes mouse22-hello{0%{opacity:0;transform:translate(10px,8px) scale(.8)}40%{opacity:1;transform:translate(2px,-2px) rotate(-5deg)}65%{transform:rotate(4deg)}85%{transform:rotate(-3deg)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.mouse22-clue-art,.mouse22-guest{animation:none!important}.mouse22-gift-layer{transition:none!important}}
+
+/* Day 21: identical cups, independent symbols and scene-relative shuffle slots. */
+.taste-scene{position:relative;isolation:isolate;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#674450}
+.taste-backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.taste-cup{position:absolute;top:36%;width:27%;height:48%;padding:0;border:0;background:none;cursor:pointer;transition:left var(--taste-speed,680ms) cubic-bezier(.45,.05,.3,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.taste-cup-art{position:absolute;inset:0;display:block}.taste-cup-art img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 7px 3px #45253944);pointer-events:none}
+.taste-cup:disabled{opacity:1;cursor:default}.taste-cup:focus-visible{outline:3px solid #ffc872;border-radius:18px;outline-offset:3px}
+.taste-mark{position:absolute;top:1%;left:38%;width:40%;aspect-ratio:1;border-radius:50%;padding:3px;background:#ffebc8;box-shadow:0 2px 7px #38233355;pointer-events:none}.taste-mark svg{width:100%;height:100%}
+.taste-mark[hidden],.taste-symbols[hidden],.taste-package[hidden]{display:none!important}
+.taste-matched .taste-mark{filter:drop-shadow(0 0 5px #ffe6ad99)}
+.taste-message{text-align:center;color:var(--muted,#cbb9cd);font-size:16px;line-height:1.5;min-height:3em;margin:16px 0}
+.taste-symbols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.taste-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:94px;padding:8px 2px;border:2px solid #ffffff20;border-radius:14px;background:#30273b66;color:#f8eed7;font:700 15px Nunito,system-ui;cursor:pointer;touch-action:pan-y}
+.taste-choice>span:first-child{display:block;width:40px;height:40px;pointer-events:none}.taste-choice svg{width:100%;height:100%}.taste-choice:disabled{opacity:.35;cursor:default}.taste-choice.taste-selected,.taste-choice:focus-visible{outline:2px solid #ffc872;outline-offset:2px;border-color:#ffc872}.taste-dragging{box-shadow:0 0 18px #ffc87266}
+.taste-package{position:absolute;left:39%;bottom:0;width:23%;height:27%;pointer-events:none}.taste-package svg{width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.taste-cup{transition:none}}
+.taste-scene:not(.taste-shuffling) .taste-cup{transition:none}
+.taste-complete .taste-cup{top:24%}
+#taste-reward{background:#30273b;color:#f8eed7}#taste-reward h2{color:#ffc872}

@@ -25,7 +25,9 @@ advent2026/
 │   ├── js/day17.js           Вільне малювання шоколадом по сирниках
 │   ├── js/day18.js           Andre rocket: three timing hits and calm mode
 │   ├── js/day20.js           Catch your style: spinning laundry game
-│   └── assets/day-01…20/     Легкі WebP за днями; день 2 використовує емодзі
+│   ├── js/day21.js           Три чашечки: запам’ятати й повернути символи
+│   ├── js/day22.js           Знайти три різні сліди різдвяного гостя
+│   └── assets/day-01…22/     Легкі WebP за днями; день 2 використовує емодзі
 ├── references/               Лише локальні матеріали, виключені з Git
 │   ├── photos/               Особисті вихідні фото Andre та Katya
 │   ├── original-assets/      Незмінені оригінали ілюстрацій за днями

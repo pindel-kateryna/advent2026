@@ -6,7 +6,7 @@ const { ROOT, SITE, html, setup } = require('./helpers.cjs');
 
 test('gift types keep the shared copy in the correct panel when switching days', () => {
   const game = setup();
-  for (const [day, kind, slot] of [[1,'game','pirate-task'],[2,'game','memory-task'],[3,'animation','bear-task'],[4,'game','elixir-task'],[5,'game','lotus-task'],[6,'image','gift-generic-task'],[7,'game','movie-task'],[8,'game','tree-task'],[9,'game','energy-task'],[15,'game','tail-task'],[17,'game','syrniki-task'],[18,'game','rocket-task'],[18,'game','rocket-task'],[20,'game','wash-task'],[3,'animation','bear-task']]) {
+  for (const [day, kind, slot] of [[1,'game','pirate-task'],[2,'game','memory-task'],[3,'animation','bear-task'],[4,'game','elixir-task'],[5,'game','lotus-task'],[6,'image','gift-generic-task'],[7,'game','movie-task'],[8,'game','tree-task'],[9,'game','energy-task'],[15,'game','tail-task'],[17,'game','syrniki-task'],[18,'game','rocket-task'],[18,'game','rocket-task'],[20,'game','wash-task'],[21,'game','taste-task'],[22,'game','mouse22-task'],[3,'animation','bear-task']]) {
     game.run(`setCard(${day},opened)`);
     assert.equal(game.ids.card.dataset.kind, kind);
     assert.equal(game.ids.ch.parent.attrs.id, slot);
@@ -29,7 +29,7 @@ test('every static and dynamic asset reference resolves inside the public site',
 
 test('the public folder contains only runtime files and prepared images', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/assets.json'), 'utf8'));
-  const expected = new Set(['index.html', 'css/styles.css', 'js/content.js', 'js/app.js', 'js/media.js', 'js/day01.js', 'js/day04.js', 'js/day08.js', 'js/day09.js', 'js/day10.js', 'js/day11.js', 'js/day12.js', 'js/day13.js', 'js/day14.js', 'js/day15.js', 'js/day17.js', 'js/day18.js', 'js/day20.js', ...manifest.map(item => item.output.slice('site/'.length))]);
+  const expected = new Set(['index.html', 'css/styles.css', 'js/content.js', 'js/app.js', 'js/media.js', 'js/day01.js', 'js/day04.js', 'js/day08.js', 'js/day09.js', 'js/day10.js', 'js/day11.js', 'js/day12.js', 'js/day13.js', 'js/day14.js', 'js/day15.js', 'js/day17.js', 'js/day18.js', 'js/day20.js', 'js/day21.js', 'js/day22.js', ...manifest.map(item => item.output.slice('site/'.length))]);
   function walk(dir) {
     for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
       const file = path.join(dir, item.name);
@@ -61,7 +61,7 @@ test('document IDs are unique and the elixir mask references the inline SVG', ()
 
 test('WebP assets retain alpha, record dimensions and fit the resolution budget', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/assets.json'), 'utf8'));
-  assert.equal(manifest.length, 47);
+  assert.equal(manifest.length, 52);
   for (const item of manifest) {
     assert.equal(item.format, 'webp');
     const bytes=fs.readFileSync(path.join(ROOT,item.output));

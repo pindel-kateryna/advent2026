@@ -468,5 +468,55 @@
     "width": 960,
     "height": 960,
     "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-22/table-clean.png",
+    "output": "site/assets/day-22/table-clean.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 960,
+    "height": 960,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-22/table-with-gift.png",
+    "output": "site/assets/day-22/table-with-gift.webp",
+    "format": "webp",
+    "maxSize": 640,
+    "quality": 90,
+    "width": 640,
+    "height": 640,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-22/christmas-guest.png",
+    "output": "site/assets/day-22/christmas-guest.webp",
+    "format": "webp",
+    "maxSize": 480,
+    "quality": 90,
+    "width": 452,
+    "height": 480,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-21/table-lights.png",
+    "output": "site/assets/day-21/table-lights.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 960,
+    "height": 960,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-21/christmas-cup.png",
+    "output": "site/assets/day-21/christmas-cup.webp",
+    "format": "webp",
+    "maxSize": 480,
+    "quality": 90,
+    "width": 480,
+    "height": 480,
+    "alpha": true
   }
 ]

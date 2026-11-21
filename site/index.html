@@ -7,7 +7,7 @@
 <title>Honeys Adventskalender</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261121-mouse22">
+<link rel="stylesheet" href="css/styles.css?v=20261121-taste21-art2">
 <script defer src="js/media.js?v=20261121-mouse22"></script>
 <script defer src="js/content.js?v=20261121-mouse22"></script>
 <script defer src="js/day01.js?v=20261121-mouse22"></script>
@@ -23,6 +23,7 @@
 <script defer src="js/day17.js?v=20261121-mouse22"></script>
 <script defer src="js/day18.js?v=20261121-faster18"></script>
 <script defer src="js/day20.js?v=20261121-faster20"></script>
+<script defer src="js/day21.js?v=20261121-taste21-art2"></script>
 <script defer src="js/day22.js?v=20261121-mouse22"></script>
 <script defer src="js/app.js?v=20261121-mouse22"></script>
 </head>
@@ -333,6 +334,17 @@
 <p class="gift-progress" id="wash-status" role="status" aria-live="polite" aria-atomic="true"></p>
 <div class="gift-reward wash-reward" id="wash-reward" tabindex="-1" hidden><h2>Steht dir bestimmt.</h2><p>Such dein Päckchen Nummer 20.</p></div>
 <div class="gift-actions"><button class="btn gift-repeat" id="wash-again" type="button" hidden>Nochmal spielen</button></div>
+</section>
+<section class="taste gift-panel" id="taste" aria-label="Drei Symbole auf gemischten Tassen wiederfinden" hidden>
+<div class="gift-task" id="taste-task"></div>
+<p class="gift-instructions" id="taste-intro">Gut aufgepasst? Finde den richtigen Geschmack!</p>
+<p class="gift-progress" id="taste-progress">Runde 1 / 3</p>
+<div class="taste-scene" id="taste-scene"><img class="taste-backdrop" data-src="assets/day-21/table-lights.webp" alt="" width="960" height="960" draggable="false" decoding="async"><button class="taste-cup" id="taste-cup-0" type="button"><span class="taste-cup-art" id="taste-cup-art-0"><img data-src="assets/day-21/christmas-cup.webp" alt="" width="480" height="480" draggable="false" decoding="async"></span><span class="taste-mark" id="taste-mark-0" hidden></span></button><button class="taste-cup" id="taste-cup-1" type="button"><span class="taste-cup-art" id="taste-cup-art-1"><img data-src="assets/day-21/christmas-cup.webp" alt="" width="480" height="480" draggable="false" decoding="async"></span><span class="taste-mark" id="taste-mark-1" hidden></span></button><button class="taste-cup" id="taste-cup-2" type="button"><span class="taste-cup-art" id="taste-cup-art-2"><img data-src="assets/day-21/christmas-cup.webp" alt="" width="480" height="480" draggable="false" decoding="async"></span><span class="taste-mark" id="taste-mark-2" hidden></span></button><div class="taste-package" id="taste-package" hidden aria-label="Geschlossenes Päckchen 21" role="img"></div></div>
+<p class="taste-message" id="taste-message"></p><p class="sr-only" id="taste-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="taste-symbols" id="taste-symbols" hidden><button class="taste-choice" id="taste-choice-0" type="button" aria-label="Stern auswählen" aria-pressed="false"><span id="taste-choice-art-0"></span><span>Stern</span></button><button class="taste-choice" id="taste-choice-1" type="button" aria-label="Herz auswählen" aria-pressed="false"><span id="taste-choice-art-1"></span><span>Herz</span></button><button class="taste-choice" id="taste-choice-2" type="button" aria-label="Blatt auswählen" aria-pressed="false"><span id="taste-choice-art-2"></span><span>Blatt</span></button></div>
+<div class="gift-actions" id="taste-start-actions"><button class="btn" id="taste-start" type="button">Los geht’s!</button></div>
+<div class="gift-reward" id="taste-reward" tabindex="-1" hidden><h2>Dreimal probieren, deinen Favoriten finden.</h2><p>Such dein Päckchen Nummer 21.</p></div>
+<div class="gift-actions" id="taste-again-actions"><button class="btn gift-repeat" id="taste-again" type="button" hidden>Nochmal spielen</button></div>
 </section>
 <section class="mouse22 gift-panel" id="mouse22" aria-label="Drei geheime Weihnachtsspuren finden" hidden>
 <div class="gift-task" id="mouse22-task"></div>
