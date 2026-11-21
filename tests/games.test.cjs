@@ -18,7 +18,7 @@ test('all 24 gifts use the same first-opening sequence without awarding unfinish
     assert(game.run('openingFlight !== null'));
     assert(game.ids.card.classList.contains('on'));
     assert(!game.ids.ov.classList.contains('gift-opening'));
-    assert.equal(game.run(`opened.has(${day})`), ![1,2,3,4,5,7,8,9,10,11,12,13,14,15,17,18].includes(day));
+    assert.equal(game.run(`opened.has(${day})`), ![1,2,3,4,5,7,8,9,10,11,12,13,14,15,17,18,20].includes(day));
     game.run(`opened.add(${day});closeOv();openDay(${day})`);
     assert(!game.ids.ov.classList.contains('gift-opening'));
     assert(game.ids.card.classList.contains('on'));
@@ -32,7 +32,7 @@ test('reduced motion skips the shared opening and closing invalidates stale call
     assert.equal(game.run('openingTimers.length'), 0);
     assert.equal(game.run('openingFlight'), null);
     assert(game.ids.card.classList.contains('on'));
-    assert.equal(game.run(`opened.has(${day})`), ![1,2,3,4,5,7,8,9,10,11,12,13,14,15,17,18].includes(day));
+    assert.equal(game.run(`opened.has(${day})`), ![1,2,3,4,5,7,8,9,10,11,12,13,14,15,17,18,20].includes(day));
   }
   const game = setup({ reduced: false }); game.run('openDay(4)');
   const stale = game.run('openingTimers.slice()').map(id => game.timers.get(id).fn);

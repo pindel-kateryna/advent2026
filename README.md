@@ -24,7 +24,8 @@ advent2026/
 │   ├── js/day15.js           З’єднання точок: таємний золотистий контур
 │   ├── js/day17.js           Вільне малювання шоколадом по сирниках
 │   ├── js/day18.js           Andre rocket: three timing hits and calm mode
-│   └── assets/day-01…18/     Легкі WebP за днями; день 2 використовує емодзі
+│   ├── js/day20.js           Catch your style: spinning laundry game
+│   └── assets/day-01…20/     Легкі WebP за днями; день 2 використовує емодзі
 ├── references/               Лише локальні матеріали, виключені з Git
 │   ├── photos/               Особисті вихідні фото Andre та Katya
 │   ├── original-assets/      Незмінені оригінали ілюстрацій за днями

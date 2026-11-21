@@ -29,7 +29,8 @@
 | 15 | З’єднати 12 точок і відкрити таємний контур | SVG, без нових растрових файлів |
 | 17 | Прикрасити сирники шоколадним візерунком | `site/assets/day-17/`, SVG-малювання з маскою |
 | 18 | Launch Andre: three hits in the gold zone | Transparent rocket sprite, stars and closed package 18 |
-| 16, 18–24 | Поточні підказки з масиву `D` | Поки без окремих ілюстрацій |
+| 20 | Catch the shirt silhouette in the washer | Illustrated machine with separate drum, door and closed package |
+| 16, 19, 21-24 | Default messages from D | No separate game yet |
 
 ## Тексти
 
@@ -153,7 +154,7 @@ Built-in imagegen створив основну сцену та прозору �
 
 ## Rocket launch - day 18
 
-`site/js/day18.js` adds three timing hits in a gold target zone (38-62 percent). The visible spark moves with requestAnimationFrame; its displayed position determines the result. Each hit charges one third of the motor. Misses do not subtract energy or limit attempts. Repeated taps are blocked during short feedback. Speed progresses gently from a 2400ms to 2100ms round trip. The existing date gate remains intact; the gift is earned only after hit three.
+`site/js/day18.js` adds three timing hits in a gold target zone (38-62 percent). The visible spark moves with requestAnimationFrame; its displayed position determines the result. Each hit charges one third of the motor. Misses do not subtract energy or limit attempts. Repeated taps are blocked during short feedback. Speed progresses from a 1200ms to 1050ms round trip (twice the original speed). The existing date gate remains intact; the gift is earned only after hit three.
 
 After the third hit, the independent craft sprite shakes gently and rises with a small flame. Golden stars finish the 1.8-second launch; the final composition shows Andre above a closed package 18, the result text and replay. No can, brand or drink name is shown. No automatic sound. Calm mode removes timing: three deliberate taps charge the motor. Reduced motion selects calm mode automatically and skips shake, flight, particles and progress transitions.
 
@@ -162,3 +163,15 @@ After the third hit, the independent craft sprite shakes gently and rises with a
 The built-in imagegen sprite uses the existing Andre illustration as an identity/style reference, with transparent background. Original and exact prompt are in `references/original-assets/day-18/`; `site/assets/day-18/andre-rocket.webp` is 960x960 and about 105 KiB. Sky, flame, sparks, target bar and closed package use existing CSS/SVG conventions.
 
 Browser QA: 390x844 normal timing, miss without penalty, Space key, three hits, launch, partial 2/3 restore and final reopen; 1100x900 calm-mode completion and replay. At 320x740 the tap button is 236x50px. No console errors. Screenshots: `references/qa/day18-rocket/`. All 108 tests pass, including reduced motion, visibility pause, stale launch callbacks, malformed saves, date access and preview isolation.
+
+## Catch your style - day 20
+
+`site/js/day20.js` adds the washing-machine timing game. Three separate vector illustrations (generic shirt silhouette, sock and folded towel) rotate at 2.6 seconds per revolution (twice the original speed). The fixed gold window marks the top of the drum. Stopp freezes the actual displayed angle; the shirt is caught within 30 degrees of the target. A miss pauses briefly and then resumes with unlimited attempts and no penalty. Enter/Space uses the same native stop button.
+
+Success stops the drum, swings a separate glass door open on its left hinge and pops the existing closed gift box numbered 20 out of the drum. The garment's real color and print are never shown. The exact result is: Steht dir bestimmt. Such dein Paeckchen Nummer 20. The package stays closed. Scene and action/reward layout use the site's fonts, colors and shared panel conventions. No automatic sound.
+
+Calm mode turns the drum in 120-degree steps with Weiterdrehen; the player still chooses when to stop. Reduced motion selects calm mode automatically and skips the hinge/pop/sparks animation. Visibility changes pause the moving drum. Closing cancels frames, timers and particles. `adv26-day20` stores angle, calm, done and earned; preview progress stays separate. Completion is saved before the reveal animation so closing midway restores the reward. Replay resets only this game and retains other gifts and earned access. Legacy day-20 completion remains compatible.
+
+Built-in imagegen used day 7's room as a style reference for the cream/plum/mint washer. Original and exact prompt: `references/original-assets/day-20/`. Runtime WebP: `site/assets/day-20/washing-machine.webp`, 960px, transparency preserved, about 48 KiB. Clothes, glass door, gold window, sparkles and gift remain independent CSS/SVG layers. The image's opening is matched at x=49.6%, y=56.2% with a 45.8%-wide inner drum; all overlay coordinates are scene-relative and scale together.
+
+Browser QA: 390x844 normal rotation, miss/resume, Space-key catch, door opening and gift pop; completed reopen and replay; 1100x900 stepwise calm-mode win; 320x740 stop button 236x50px. No console errors. Screenshot evidence: `references/qa/day20-style/`. All 114 automated tests pass, including reduced motion, persistence, closing during reveal, stale callbacks, frame cleanup, legacy completion, dates and preview isolation.

@@ -7,22 +7,24 @@
 <title>Honeys Adventskalender</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261119-rocket18-3">
-<script defer src="js/media.js?v=20261119-rocket18-3"></script>
-<script defer src="js/content.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day01.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day04.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day08.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day09.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day10.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day11.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day12.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day13.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day14.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day15.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day17.js?v=20261119-rocket18-3"></script>
-<script defer src="js/day18.js?v=20261119-rocket18-3"></script>
-<script defer src="js/app.js?v=20261119-rocket18-3"></script>
+<link rel="stylesheet" href="css/styles.css?v=20261121-mouse22">
+<script defer src="js/media.js?v=20261121-mouse22"></script>
+<script defer src="js/content.js?v=20261121-mouse22"></script>
+<script defer src="js/day01.js?v=20261121-mouse22"></script>
+<script defer src="js/day04.js?v=20261121-mouse22"></script>
+<script defer src="js/day08.js?v=20261121-mouse22"></script>
+<script defer src="js/day09.js?v=20261121-mouse22"></script>
+<script defer src="js/day10.js?v=20261121-mouse22"></script>
+<script defer src="js/day11.js?v=20261121-mouse22"></script>
+<script defer src="js/day12.js?v=20261121-mouse22"></script>
+<script defer src="js/day13.js?v=20261121-mouse22"></script>
+<script defer src="js/day14.js?v=20261121-mouse22"></script>
+<script defer src="js/day15.js?v=20261121-mouse22"></script>
+<script defer src="js/day17.js?v=20261121-mouse22"></script>
+<script defer src="js/day18.js?v=20261121-faster18"></script>
+<script defer src="js/day20.js?v=20261121-faster20"></script>
+<script defer src="js/day22.js?v=20261121-mouse22"></script>
+<script defer src="js/app.js?v=20261121-mouse22"></script>
 </head>
 <body>
 <div class="wrap">
@@ -314,6 +316,43 @@
 <p class="gift-progress" id="rocket-status" role="status" aria-live="polite" aria-atomic="true"></p>
 <div class="gift-reward rocket-reward" id="rocket-reward" tabindex="-1" hidden><h2>Neue Energie. Nächstes Abenteuer.</h2><p>Jetzt darfst du Päckchen Nr. 18 öffnen!</p></div>
 <div class="gift-actions"><button class="btn gift-repeat" id="rocket-again" type="button" hidden>Nochmal spielen</button></div>
+</section>
+<section class="wash gift-panel" id="wash" aria-label="Fang deinen Style" hidden>
+<div class="gift-task" id="wash-task"></div>
+<p class="gift-instructions" id="wash-instruction">Stoppe die Trommel, wenn das T-Shirt im goldenen Fenster ist.</p>
+<div class="wash-scene" id="wash-scene">
+<div class="wash-machine">
+<img class="wash-body" data-src="assets/day-20/washing-machine.webp" width="960" height="960" alt="Eine gemalte Waschmaschine mit drei Wäschestücken in der Trommel" draggable="false" decoding="async">
+<div class="wash-drum"><div class="wash-spinner" id="wash-spinner" role="img" aria-label="Drei Wäschestücke drehen sich in der Trommel"><span class="wash-item wash-shirt"><svg viewBox="0 0 70 70" aria-hidden="true" focusable="false"><defs><linearGradient id="wash-shirt-shade" x2="1" y2="1"><stop stop-color="#735f7d"/><stop offset="1" stop-color="#423449"/></linearGradient></defs><path d="M23 12L11 18 3 34 16 41 21 33V61H49V33L54 41 67 34 59 18 47 12Q35 22 23 12Z" fill="url(#wash-shirt-shade)" stroke="#302739" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 13Q35 30 46 13M24 56H46" fill="none" stroke="#ad95b8" stroke-width="2" opacity=".6"/></svg></span><span class="wash-item wash-sock"><svg viewBox="0 0 70 70" aria-hidden="true" focusable="false"><path d="M29 8H54V42Q54 53 41 59L24 65Q10 68 7 56Q4 47 17 42L29 37Z" fill="#9dbfac" stroke="#587868" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 18H53M30 24H53" stroke="#f4e6cf" stroke-width="4"/><path d="M11 47Q25 49 24 63M42 41Q45 50 53 47" fill="none" stroke="#739580" stroke-width="3"/></svg></span><span class="wash-item wash-towel"><svg viewBox="0 0 70 70" aria-hidden="true" focusable="false"><path d="M12 13Q31 8 58 14V59Q34 65 12 59Z" fill="#e7a287" stroke="#a96d5b" stroke-width="2.5"/><path d="M18 16V55M23 15V54" stroke="#f7dcc2" stroke-width="2" opacity=".7"/><path d="M12 49Q35 55 58 49M12 54Q35 60 58 54" fill="none" stroke="#bf7b65" stroke-width="2"/></svg></span></div><span class="wash-target" aria-hidden="true"></span></div>
+<div class="wash-door" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="46" fill="#c9dedb12" stroke="#e8d7bd" stroke-width="7"/><circle cx="50" cy="50" r="41" fill="none" stroke="#9dbfac" stroke-width="2"/><path d="M20 33Q24 23 35 19" fill="none" stroke="#fff5" stroke-width="3" stroke-linecap="round"/><rect x="86" y="41" width="10" height="19" rx="4" fill="#cf9772" stroke="#9c6c53" stroke-width="1.5"/></svg></div>
+<div class="wash-package" id="wash-package" role="img" aria-label="Geschlossenes Päckchen Nummer 20" hidden></div>
+</div>
+<div class="wash-effects" id="wash-effects" aria-hidden="true"></div>
+</div>
+<div class="gift-actions" id="wash-controls"><button class="btn" id="wash-stop" type="button">Stopp!</button><button class="btn gift-repeat" id="wash-step" type="button" hidden>Weiterdrehen</button><button class="gift-hint" id="wash-calm" type="button">In Ruhe spielen</button></div>
+<p class="gift-progress" id="wash-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="gift-reward wash-reward" id="wash-reward" tabindex="-1" hidden><h2>Steht dir bestimmt.</h2><p>Such dein Päckchen Nummer 20.</p></div>
+<div class="gift-actions"><button class="btn gift-repeat" id="wash-again" type="button" hidden>Nochmal spielen</button></div>
+</section>
+<section class="mouse22 gift-panel" id="mouse22" aria-label="Drei geheime Weihnachtsspuren finden" hidden>
+<div class="gift-task" id="mouse22-task"></div>
+<p class="gift-instructions" id="mouse22-instruction">Finde drei verschiedene Spuren. Schau genau hin!</p>
+<div class="mouse22-progress-row"><span class="gift-progress" id="mouse22-progress">0 / 3</span><span class="mouse22-found" id="mouse22-found-ears" role="img" aria-label="Noch eine unbekannte Spur">·</span><span class="mouse22-found" id="mouse22-found-tail" role="img" aria-label="Noch eine unbekannte Spur">·</span><span class="mouse22-found" id="mouse22-found-paw" role="img" aria-label="Noch eine unbekannte Spur">·</span></div>
+<div class="mouse22-scene" id="mouse22-scene" tabindex="-1" aria-label="Tisch mit Tasse, Serviette und geschlossenem Päckchen">
+<img id="mouse22-table" class="mouse22-table" data-src="assets/day-22/table-clean.webp" alt="Ein gemalter Weihnachtstisch mit Kakao, einer Serviette und einem Teller mit kleinen Krümeln" width="960" height="960" draggable="false" decoding="async">
+<button class="mouse22-clue" id="mouse22-ears" type="button" aria-label="Kleine Bewegung hinter der Tasse untersuchen" hidden><span class="mouse22-clue-art"><svg viewBox="0 0 44 36" aria-hidden="true" focusable="false"><ellipse cx="11" cy="13" rx="9" ry="11" fill="#9d818e" stroke="#654f5d" stroke-width="1.6"/><ellipse cx="33" cy="13" rx="9" ry="11" fill="#9d818e" stroke="#654f5d" stroke-width="1.6"/><ellipse cx="11" cy="13" rx="5.8" ry="7.5" fill="#d89b9c"/><ellipse cx="33" cy="13" rx="5.8" ry="7.5" fill="#d89b9c"/><path d="M9 34Q8 16 22 17Q36 16 35 34Z" fill="#a88b98" stroke="#735969" stroke-width="1.4"/></svg></span></button>
+<button class="mouse22-clue" id="mouse22-tail" type="button" aria-label="Kleine Bewegung an der Serviette untersuchen" hidden><span class="mouse22-clue-art"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 34C32 36 38 17 29 9C23 3 12 8 13 16C14 23 24 23 24 16" fill="none" stroke="#654f5d" stroke-width="6" stroke-linecap="round"/><path d="M5 34C32 36 38 17 29 9C23 3 12 8 13 16C14 23 24 23 24 16" fill="none" stroke="#ad8995" stroke-width="3.5" stroke-linecap="round"/></svg></span></button>
+<button class="mouse22-clue" id="mouse22-paw" type="button" aria-label="Kleine Bewegung hinter dem Päckchen untersuchen" hidden><span class="mouse22-clue-art"><svg viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M9 34Q2 24 7 17Q8 13 12 15Q10 6 15 7Q18 4 21 11Q24 4 28 10Q32 8 33 15L34 23Q34 32 27 35Z" fill="#a88a96" stroke="#6e5361" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 24Q12 18 20 18Q28 17 29 24Q29 32 21 32Q13 32 10 24Z" fill="#d99d9c"/><path d="M13 14 15 18M21 11 22 17M28 12 29 18" stroke="#896272" stroke-width="1.2" stroke-linecap="round"/></svg></span></button>
+<svg class="mouse22-objects" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><clipPath id="mouse22-object-mask"><path d="M125 297Q119 246 210 232Q332 210 382 275L369 488Q359 574 247 579Q140 582 129 512L111 484Q23 525 26 426Q26 345 122 331Z"/><path d="M750 430 965 490 952 630 890 731 610 650 636 586Z"/></clipPath></defs><image id="mouse22-objects-image" width="1000" height="1000" clip-path="url(#mouse22-object-mask)"/></svg>
+<svg class="mouse22-gift-layer" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><clipPath id="mouse22-gift-mask"><path d="M255 679 315 662 347 650 381 656 431 640 458 650 468 675 529 736 520 855 347 899 257 809Z"/></clipPath></defs><image id="mouse22-gift-image" width="1000" height="1000" clip-path="url(#mouse22-gift-mask)"/><g id="mouse22-tag" visibility="hidden"><rect x="380" y="802" width="70" height="58" rx="8" fill="#4a374c"/><text x="415" y="846" text-anchor="middle" font-family="Fraunces,serif" font-size="45" font-weight="800" fill="#ffe9b0">22</text></g></svg>
+<div class="mouse22-guest" id="mouse22-guest" hidden><img data-src="assets/day-22/christmas-guest.webp" alt="Ein kleiner Weihnachtsgast mit roter Mütze winkt freundlich" width="960" height="960" draggable="false" decoding="async"></div>
+<div class="mouse22-effects" id="mouse22-effects" aria-hidden="true"></div>
+</div>
+<p class="sr-only" id="mouse22-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="gift-actions" id="mouse22-controls"><button class="gift-hint" id="mouse22-tip" type="button">Ein kleiner Tipp?</button><button class="gift-hint" id="mouse22-calm" type="button">In Ruhe suchen</button></div>
+<div class="gift-reward mouse22-reward" id="mouse22-reward" tabindex="-1" hidden><h2>Klein, süß und ziemlich heimlich.</h2><p>Such dein Päckchen Nummer 22.</p></div>
+<div class="gift-actions"><button class="btn gift-repeat" id="mouse22-again" type="button" hidden>Nochmal suchen</button></div>
+<div hidden aria-hidden="true"><img id="mouse22-gift-source" data-src="assets/day-22/table-with-gift.webp" alt="" width="960" height="960" decoding="async"></div>
 </section>
 <div class="gift-actions" id="gift-default-actions"><button class="btn" id="yes">Да, канєшно 💛</button></div>
 <div class="where gift-reward" id="wh"></div>

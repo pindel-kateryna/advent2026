@@ -645,3 +645,50 @@ body.gift-scroll-locked{position:fixed;top:var(--calendar-top,0px);left:0;right:
 @media(prefers-reduced-motion:reduce){.rocket-craft,.rocket-flame{animation:none!important}.rocket-charge-track i{transition:none}}
 .rocket-flame{opacity:0}.rocket-launching .rocket-flame{opacity:1;animation:rocket-flame .18s ease-in-out infinite}
 .rocket-flame{opacity:0}.rocket-launching .rocket-flame{opacity:1;animation:rocket-flame .22s ease-in-out infinite alternate}
+
+/* Day 20: an illustrated machine, a separate drum and a hinged glass door. */
+.wash-scene{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 65%,#80607644,transparent 70%),#352a40;isolation:isolate}
+.wash-machine{position:absolute;inset:0;perspective:650px}
+.wash-body{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.wash-drum,.wash-door{position:absolute}
+.wash-drum{left:26.7%;top:33.1%;width:45.8%;height:46.2%}
+.wash-door{left:23%;top:29%;width:53%;height:54%}
+.wash-drum{border-radius:50%;overflow:hidden;background:#292332;z-index:1}
+.wash-spinner{position:absolute;inset:0;transform:rotate(var(--wash-turn,150deg))}
+.wash-item{position:absolute;width:32%;height:32%;transform:translate(-50%,-50%) rotate(calc(0deg - var(--wash-turn,150deg)));pointer-events:none}.wash-item svg{display:block;width:100%;height:100%}
+.wash-shirt{left:50%;top:20%}.wash-sock{left:24%;top:65%}.wash-towel{left:76%;top:65%}
+.wash-target{position:absolute;left:32%;top:2%;width:36%;height:36%;border-radius:35%;border:2px solid #ffc872a6;background:#ffc87218;box-shadow:inset 0 0 10px #ffc87222;pointer-events:none}
+.wash-door{z-index:2;pointer-events:none;transform-origin:4% 50%;transition:transform .65s ease,filter .65s ease;transform-style:preserve-3d}.wash-door svg{display:block;width:100%;height:100%}
+.wash-opening .wash-door,.wash-done .wash-door{transform:rotateY(-108deg);filter:brightness(.85)}
+.wash-opening .wash-target,.wash-done .wash-target{display:none}
+.wash-package{position:absolute;width:36%;height:36%;left:32%;top:40%;z-index:3;filter:drop-shadow(0 0 12px #ffc87266);pointer-events:none;transform:translateY(-15px) scale(1.1)}.wash-package svg{display:block;width:100%;height:100%}
+.wash-opening .wash-package{animation:wash-parcel-pop 1.5s cubic-bezier(.2,.8,.3,1) both}
+.wash-restored .wash-door{transition:none}.wash-restored .wash-package{animation:none}
+.wash-done .wash-drum,.wash-opening .wash-drum{opacity:.5}
+.wash-effects{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.wash-spark{position:absolute;width:8px;height:8px;background:var(--gold);clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+.wash-miss .wash-target{border-color:var(--rose);background:#e88a6a22}
+.wash-reward{background:#2a2233;text-align:center;outline:none}.wash-reward h2{color:var(--gold)}.wash-reward p{margin-top:12px!important}
+@keyframes wash-parcel-pop{0%,25%{opacity:0;transform:translateY(18px) scale(.15)}35%{opacity:1;transform:translateY(10px) scale(.35)}75%{opacity:1;transform:translateY(-35px) rotate(-5deg) scale(1.15)}100%{opacity:1;transform:translateY(-15px) rotate(0) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.wash-door{transition:none!important}.wash-package{animation:none!important}}
+
+/* Day 22: small timed clues behind real objects, with a non-timed option. */
+.mouse22-progress-row{display:flex;align-items:center;justify-content:center;gap:10px}.mouse22-found{display:grid;place-items:center;width:24px;height:24px;border:1px solid #cfbacb44;border-radius:50%;color:var(--mute);font:800 14px Nunito,system-ui,sans-serif}.mouse22-found.is-found{background:#c4dca122;border-color:var(--mint);color:var(--mint)}
+.mouse22-scene{position:relative;width:100%;aspect-ratio:1;isolation:isolate;border-radius:16px;overflow:hidden;background:#755044;outline:none}
+.mouse22-table{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.mouse22-clue{position:absolute;z-index:1;transform:translate(-50%,-50%);width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mouse22-clue-art{position:absolute;width:28px;height:28px;left:10px;top:10px;pointer-events:none;filter:drop-shadow(0 1px 1px #38243755);animation:mouse22-peek .2s ease-out}
+#mouse22-paw .mouse22-clue-art{width:23px;height:23px;left:12px;top:12px}.mouse22-clue-art svg{display:block;width:100%;height:100%}
+.mouse22-clue:focus-visible,.mouse22-hinted{outline:2px solid var(--gold);outline-offset:-2px;background:#ffc87222}
+.mouse22-clue[hidden]{display:none!important}
+.mouse22-objects,.mouse22-gift-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mouse22-gift-layer{z-index:3;transform:translateX(0);transition:transform 1s cubic-bezier(.2,.75,.3,1)}
+.mouse22-done .mouse22-gift-layer{transform:translateX(8%)}.mouse22-restored .mouse22-gift-layer{transition:none}
+.mouse22-guest{position:absolute;left:56%;top:55%;width:32%;height:38%;pointer-events:none;z-index:4;transform-origin:50% 100%}
+.mouse22-guest img{display:block;width:100%;height:100%;object-fit:contain}.mouse22-guest[hidden]{display:none}
+.mouse22-done:not(.mouse22-restored) .mouse22-guest{animation:mouse22-hello 1.1s ease-out both}
+.mouse22-effects{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}.mouse22-spark{position:absolute;width:7px;height:7px;background:var(--gold);clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+.mouse22-reward{background:#2a2233;text-align:center;outline:none}.mouse22-reward h2{color:var(--gold)}.mouse22-reward p{margin-top:12px!important}
+@keyframes mouse22-peek{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mouse22-hello{0%{opacity:0;transform:translate(10px,8px) scale(.8)}40%{opacity:1;transform:translate(2px,-2px) rotate(-5deg)}65%{transform:rotate(4deg)}85%{transform:rotate(-3deg)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.mouse22-clue-art,.mouse22-guest{animation:none!important}.mouse22-gift-layer{transition:none!important}}

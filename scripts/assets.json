@@ -458,5 +458,15 @@
     "width": 960,
     "height": 960,
     "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-20/washing-machine.png",
+    "output": "site/assets/day-20/washing-machine.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 960,
+    "height": 960,
+    "alpha": true
   }
 ]
