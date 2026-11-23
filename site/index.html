@@ -7,9 +7,9 @@
 <title>Honeys Adventskalender</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261121-taste21-art2">
+<link rel="stylesheet" href="css/styles.css?v=20261123-tidy16">
 <script defer src="js/media.js?v=20261121-mouse22"></script>
-<script defer src="js/content.js?v=20261121-mouse22"></script>
+<script defer src="js/content.js?v=20261123-tidy16"></script>
 <script defer src="js/day01.js?v=20261121-mouse22"></script>
 <script defer src="js/day04.js?v=20261121-mouse22"></script>
 <script defer src="js/day08.js?v=20261121-mouse22"></script>
@@ -17,15 +17,16 @@
 <script defer src="js/day10.js?v=20261121-mouse22"></script>
 <script defer src="js/day11.js?v=20261121-mouse22"></script>
 <script defer src="js/day12.js?v=20261121-mouse22"></script>
-<script defer src="js/day13.js?v=20261121-mouse22"></script>
+<script defer src="js/day13.js?v=20261123-wardrobe13-drawn4"></script>
 <script defer src="js/day14.js?v=20261121-mouse22"></script>
 <script defer src="js/day15.js?v=20261121-mouse22"></script>
+<script defer src="js/day16.js?v=20261123-tidy16"></script>
 <script defer src="js/day17.js?v=20261121-mouse22"></script>
 <script defer src="js/day18.js?v=20261121-faster18"></script>
 <script defer src="js/day20.js?v=20261121-faster20"></script>
 <script defer src="js/day21.js?v=20261121-taste21-art2"></script>
 <script defer src="js/day22.js?v=20261121-mouse22"></script>
-<script defer src="js/app.js?v=20261121-mouse22"></script>
+<script defer src="js/app.js?v=20261123-tidy16"></script>
 </head>
 <body>
 <div class="wrap">
@@ -230,20 +231,17 @@
 </div>
 <div class="gift-actions"><button class="btn gift-repeat" id="cookie-again" type="button" hidden>Nochmal knacken</button></div>
 </section>
-<section class="locker gift-panel" id="locker" aria-label="Zahlenschloss der Umkleide öffnen" hidden>
+<section class="dress13 gift-panel" id="locker" aria-label="Drei Looks für Andre zusammenstellen" hidden>
 <div class="gift-task" id="locker-task"></div>
-<p class="locker-status gift-feedback" id="locker-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<div class="locker-scene" id="locker-scene">
-<div class="locker-frame">
-<div class="locker-interior" id="locker-interior" role="group" tabindex="-1" aria-label="Dein geöffnetes Päckchen" aria-hidden="true"><svg viewBox="0 0 100 80" aria-hidden="true" focusable="false"><path d="M50 30V22a7 7 0 1 1 7-7M50 30L10 62H90Z" fill="none" stroke="#e4c99c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Such dein Päckchen Nummer</span><b>13</b></div>
-<div class="locker-door" id="locker-door"><img id="locker-art" data-src="assets/day-13/locker-door-flat-v2.webp" alt="" width="640" height="960" draggable="false" decoding="async"><span class="locker-tag" aria-hidden="true">HONEY</span><div class="locker-panel" role="group" aria-label="Dreistelliger Code">
-<div class="locker-wheel"><button id="locker-up-0" type="button" aria-label="Ziffer 1 erhöhen">▲</button><div class="locker-digit" id="locker-digit-0" role="spinbutton" tabindex="0" aria-label="Ziffer 1" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0">0</div><button id="locker-down-0" type="button" aria-label="Ziffer 1 verringern">▼</button></div>
-<div class="locker-wheel"><button id="locker-up-1" type="button" aria-label="Ziffer 2 erhöhen">▲</button><div class="locker-digit" id="locker-digit-1" role="spinbutton" tabindex="0" aria-label="Ziffer 2" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0">0</div><button id="locker-down-1" type="button" aria-label="Ziffer 2 verringern">▼</button></div>
-<div class="locker-wheel"><button id="locker-up-2" type="button" aria-label="Ziffer 3 erhöhen">▲</button><div class="locker-digit" id="locker-digit-2" role="spinbutton" tabindex="0" aria-label="Ziffer 3" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0">0</div><button id="locker-down-2" type="button" aria-label="Ziffer 3 verringern">▼</button></div>
-</div></div></div><div class="locker-confetti" id="locker-confetti" aria-hidden="true"></div></div>
-<div class="gift-actions"><button class="btn" id="locker-go" type="button">Öffnen</button><button class="gift-hint" id="locker-tip" type="button" aria-expanded="false" aria-controls="locker-hint">Ein kleiner Tipp?</button></div>
-<p class="locker-hint gift-feedback" id="locker-hint" hidden></p>
-<div class="gift-actions"><button class="btn gift-repeat" id="locker-again" type="button" hidden>Nochmal knacken</button></div>
+<p class="gift-progress" id="dress13-progress">Look 1 / 3</p>
+<div class="dress13-brief"><h3 id="dress13-mission" tabindex="-1">Ein gemütlicher Sonntag</h3></div>
+<div class="dress13-play"><div class="dress13-scene" id="dress13-scene"><img class="dress13-room" data-src="assets/day-13/dressing-room-rack.webp" alt="" width="720" height="960" draggable="false" decoding="async">
+<svg class="dress13-person" id="dress13-person" viewBox="0 0 960 960" role="img" aria-label="Andre probiert seine Kleidung an" focusable="false"><defs><clipPath id="dress13-head-mask"><path d="M459.3 15.3L433.3 18.4L430.2 21.4L430.2 24.5L415.7 27.6L414.2 30.6L413.4 33.7L414.2 36.7L414.9 39.8L414.2 42.9L411.1 45.9L408.8 49.0L408.0 52.1L407.3 55.1L411.1 58.2L410.3 61.2L410.3 64.3L410.3 67.4L411.1 70.4L411.9 73.5L411.9 76.6L411.9 79.6L412.6 82.7L413.4 85.7L413.4 88.8L414.2 91.9L414.9 94.9L410.3 98.0L408.0 101.1L407.3 104.1L407.3 107.2L407.3 110.2L408.0 113.3L408.8 116.4L409.6 119.4L411.1 122.5L412.6 125.6L414.9 128.6L416.5 131.7L419.5 134.7L422.6 137.8L423.3 140.9L424.1 143.9L425.6 147.0L427.2 150.0L429.5 153.1L431.8 156.2L432.5 159.2L432.5 162.3L432.5 165.4L432.5 168.4L432.5 171.5L521.3 171.5L520.6 168.4L520.6 165.4L520.6 162.3L520.6 159.2L520.6 156.2L520.6 153.1L520.6 150.0L520.6 147.0L522.9 143.9L523.6 140.9L524.4 137.8L525.2 134.7L525.9 131.7L525.9 128.6L532.1 125.6L534.4 122.5L535.9 119.4L537.4 116.4L538.9 113.3L539.7 110.2L540.5 107.2L541.2 104.1L541.2 101.1L541.2 98.0L541.2 94.9L539.7 91.9L538.9 88.8L535.9 85.7L530.5 82.7L529.8 79.6L529.8 76.6L529.8 73.5L529.8 70.4L529.0 67.4L528.2 64.3L528.2 61.2L526.7 58.2L525.9 55.1L525.2 52.1L522.9 49.0L521.3 45.9L518.3 42.9L515.2 39.8L514.4 36.7L512.9 33.7L511.4 30.6L508.3 27.6L503.7 24.5L498.4 21.4L490.7 18.4L479.2 15.3Z"/></clipPath><clipPath id="dress13-top-mask"><path d="M0 0H960V586H596V480H340V586H0Z M459.3 15.3L433.3 18.4L430.2 21.4L430.2 24.5L415.7 27.6L414.2 30.6L413.4 33.7L414.2 36.7L414.9 39.8L414.2 42.9L411.1 45.9L408.8 49.0L408.0 52.1L407.3 55.1L411.1 58.2L410.3 61.2L410.3 64.3L410.3 67.4L411.1 70.4L411.9 73.5L411.9 76.6L411.9 79.6L412.6 82.7L413.4 85.7L413.4 88.8L414.2 91.9L414.9 94.9L410.3 98.0L408.0 101.1L407.3 104.1L407.3 107.2L407.3 110.2L408.0 113.3L408.8 116.4L409.6 119.4L411.1 122.5L412.6 125.6L414.9 128.6L416.5 131.7L419.5 134.7L422.6 137.8L423.3 140.9L424.1 143.9L425.6 147.0L427.2 150.0L429.5 153.1L431.8 156.2L432.5 159.2L432.5 162.3L432.5 165.4L432.5 168.4L432.5 171.5L521.3 171.5L520.6 168.4L520.6 165.4L520.6 162.3L520.6 159.2L520.6 156.2L520.6 153.1L520.6 150.0L520.6 147.0L522.9 143.9L523.6 140.9L524.4 137.8L525.2 134.7L525.9 131.7L525.9 128.6L532.1 125.6L534.4 122.5L535.9 119.4L537.4 116.4L538.9 113.3L539.7 110.2L540.5 107.2L541.2 104.1L541.2 101.1L541.2 98.0L541.2 94.9L539.7 91.9L538.9 88.8L535.9 85.7L530.5 82.7L529.8 79.6L529.8 76.6L529.8 73.5L529.8 70.4L529.0 67.4L528.2 64.3L528.2 61.2L526.7 58.2L525.9 55.1L525.2 52.1L522.9 49.0L521.3 45.9L518.3 42.9L515.2 39.8L514.4 36.7L512.9 33.7L511.4 30.6L508.3 27.6L503.7 24.5L498.4 21.4L490.7 18.4L479.2 15.3Z" clip-rule="evenodd" fill-rule="evenodd"/></clipPath><clipPath id="dress13-bottom-mask"><path d="M340 480H596V586H960V960H0V586H340Z"/></clipPath></defs><image id="dress13-bottom" href="assets/day-13/andre-base-drawn.webp" width="960" height="960" clip-path="url(#dress13-bottom-mask)"/><image id="dress13-top" href="assets/day-13/andre-base-drawn.webp" width="960" height="960" clip-path="url(#dress13-top-mask)"/><image id="dress13-head" href="assets/day-13/andre-base-drawn.webp" width="960" height="960" clip-path="url(#dress13-head-mask)"/></svg>
+<div class="dress13-effects" id="dress13-effects" aria-hidden="true"></div><div class="dress13-package" id="dress13-package" role="img" aria-label="Geschlossenes Päckchen 13" hidden></div><div class="dress13-options" id="dress13-options" role="group" aria-label="Kleidung auf dem Kleiderständer"><button class="dress13-choice" id="dress13-top-0" type="button" aria-pressed="false" aria-label="Grauer Hoodie vom Bügel auswählen" style="left:54%;top:27.2%"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false"><image href="assets/day-13/hanging-clothes-drawn.webp" width="600" height="900"/></svg><span class="sr-only">Pullover</span></button><button class="dress13-choice" id="dress13-bottom-0" type="button" aria-pressed="false" aria-label="Sportshorts vom Bügel auswählen" style="left:76%;top:27.2%"><svg viewBox="300 0 300 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false"><image href="assets/day-13/hanging-clothes-drawn.webp" width="600" height="900"/></svg><span class="sr-only">Stoffhose</span></button><button class="dress13-choice" id="dress13-top-1" type="button" aria-pressed="false" aria-label="Streifenhemd vom Bügel auswählen" style="left:54%;top:42.8%"><svg viewBox="0 300 300 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false"><image href="assets/day-13/hanging-clothes-drawn.webp" width="600" height="900"/></svg><span class="sr-only">Hemd</span></button><button class="dress13-choice" id="dress13-bottom-1" type="button" aria-pressed="false" aria-label="Jeansshorts vom Bügel auswählen" style="left:76%;top:42.8%"><svg viewBox="300 300 300 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false"><image href="assets/day-13/hanging-clothes-drawn.webp" width="600" height="900"/></svg><span class="sr-only">Jeans</span></button><button class="dress13-choice" id="dress13-top-2" type="button" aria-pressed="false" aria-label="Weißer Hoodie vom Bügel auswählen" style="left:54%;top:58.4%"><svg viewBox="0 600 300 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false"><image href="assets/day-13/hanging-clothes-drawn.webp" width="600" height="900"/></svg><span class="sr-only">T-Shirt</span></button><button class="dress13-choice" id="dress13-bottom-2" type="button" aria-pressed="false" aria-label="Blaue Jeans vom Bügel auswählen" style="left:76%;top:58.4%"><svg viewBox="300 600 300 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false"><image href="assets/day-13/hanging-clothes-drawn.webp" width="600" height="900"/></svg><span class="sr-only">Shorts</span></button></div></div></div>
+<p class="gift-feedback dress13-feedback" id="dress13-feedback"></p><p class="sr-only" id="dress13-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="gift-reward dress13-reward" id="dress13-reward" tabindex="-1" hidden><h2>Steht dir! Den nächsten Look suchst du selbst aus.</h2><p>Such dein Päckchen Nummer 13.</p></div>
+<div class="gift-actions" id="dress13-repeat-actions" hidden><button class="btn gift-repeat" id="dress13-again" type="button" hidden>Nochmal stylen</button></div>
+<div hidden aria-hidden="true"><img id="dress13-source-0" data-src="assets/day-13/andre-base-drawn.webp" alt="" width="768" height="768" decoding="async"><img id="dress13-source-1" data-src="assets/day-13/andre-sport-drawn.webp" alt="" width="768" height="768" decoding="async"><img id="dress13-source-2" data-src="assets/day-13/andre-casual-drawn.webp" alt="" width="768" height="768" decoding="async"><img id="dress13-source-3" data-src="assets/day-13/andre-cozy-drawn.webp" alt="" width="768" height="768" decoding="async"><img id="dress13-rack-source" data-src="assets/day-13/hanging-clothes-drawn.webp" alt="" width="640" height="960" decoding="async"></div>
 </section>
 <section class="snack gift-panel" id="snack" aria-label="Schiebepuzzle: ein geheimer Genuss" hidden>
 <div class="gift-task" id="snack-task"></div>
@@ -285,6 +283,19 @@
 <p>Pika Pika! Eine kleine Überraschung wartet auf dich.</p>
 </div>
 <div class="gift-actions"><button class="btn gift-repeat" id="tail-again" type="button" hidden>Nochmal spielen</button></div>
+</section>
+<section class="tidy gift-panel" id="tidy" aria-label="Drei versteckte Weihnachtsdinge suchen" hidden>
+<div class="gift-task" id="tidy-task"></div>
+<div class="tidy-progress-row"><span class="gift-progress" id="tidy-progress">0 / 3</span></div>
+<ul class="tidy-list" aria-label="Diese drei Dinge suchen"><li id="tidy-list-mug"><svg class="tidy-sample" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><image id="tidy-sample-mug" width="100" height="300"/></svg><span>Tasse</span><span class="tidy-check" id="tidy-check-mug" aria-hidden="true" hidden>✓</span></li><li id="tidy-list-cookie"><svg class="tidy-sample" viewBox="0 100 100 100" aria-hidden="true" focusable="false"><image id="tidy-sample-cookie" width="100" height="300"/></svg><span>Lebkuchen</span><span class="tidy-check" id="tidy-check-cookie" aria-hidden="true" hidden>✓</span></li><li id="tidy-list-teddy"><svg class="tidy-sample" viewBox="0 200 100 100" aria-hidden="true" focusable="false"><image id="tidy-sample-teddy" width="100" height="300"/></svg><span>Teddy</span><span class="tidy-check" id="tidy-check-teddy" aria-hidden="true" hidden>✓</span></li></ul>
+<div class="tidy-scene" id="tidy-scene" tabindex="-1" aria-label="Unsere Weihnachtsstube voller kleiner Dinge"><img id="tidy-art" class="tidy-art" data-src="assets/day-16/christmas-room.webp" alt="Katya und Andre auf dem Sofa, umgeben von Weihnachtsdekoration, Büchern, Decken und einem leuchtenden Weihnachtsbaum" width="720" height="960" draggable="false" decoding="async">
+<button class="tidy-find" id="tidy-find-mug" type="button" aria-label="Tasse finden" aria-disabled="false"><span class="tidy-marker" aria-hidden="true">✓</span></button><button class="tidy-find" id="tidy-find-cookie" type="button" aria-label="Lebkuchen finden" aria-disabled="false"><span class="tidy-marker" aria-hidden="true">✓</span></button><button class="tidy-find" id="tidy-find-teddy" type="button" aria-label="Teddy finden" aria-disabled="false"><span class="tidy-marker" aria-hidden="true">✓</span></button>
+<div class="tidy-effects" id="tidy-effects" aria-hidden="true"></div><div class="tidy-package" id="tidy-package" role="img" aria-label="Geschlossenes Päckchen 16" hidden></div></div>
+<p class="sr-only" id="tidy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="gift-actions" id="tidy-tip-actions"><button class="gift-hint" id="tidy-tip" type="button">Ein kleiner Tipp?</button></div>
+<div class="gift-reward tidy-reward" id="tidy-reward" tabindex="-1" hidden><h2>Alles gefunden. Jetzt wird’s gemütlich!</h2><p>Such dein Päckchen Nummer 16.</p></div>
+<div class="gift-actions" id="tidy-repeat-actions" hidden><button class="btn gift-repeat" id="tidy-again" type="button">Nochmal suchen</button></div>
+<div hidden aria-hidden="true"><img data-src="assets/day-16/search-items.webp" alt="" width="320" height="960" decoding="async"></div>
 </section>
 <section class="syrniki gift-panel" id="syrniki" aria-label="Syrniki verzieren" hidden>
 <div class="gift-task" id="syrniki-task"></div>

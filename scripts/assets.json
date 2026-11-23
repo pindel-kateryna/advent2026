@@ -518,5 +518,185 @@
     "width": 480,
     "height": 480,
     "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-wardrobe/dressing-room.png",
+    "output": "site/assets/day-13/dressing-room.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 720,
+    "height": 960,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-13-wardrobe/andre-date.png",
+    "output": "site/assets/day-13/andre-date.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-wardrobe/andre-gym.png",
+    "output": "site/assets/day-13/andre-gym.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-wardrobe/andre-happy.png",
+    "output": "site/assets/day-13/andre-happy.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-wardrobe/dressing-room-rack.png",
+    "output": "site/assets/day-13/dressing-room-rack.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 720,
+    "height": 960,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-13-wardrobe/hanging-clothes.png",
+    "output": "site/assets/day-13/hanging-clothes.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 640,
+    "height": 960,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-photo-outfits/andre-base-v3.png",
+    "output": "site/assets/day-13/andre-base-v3.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-photo-outfits/andre-sport-v3.png",
+    "output": "site/assets/day-13/andre-sport-v3.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-photo-outfits/andre-casual-v3.png",
+    "output": "site/assets/day-13/andre-casual-v3.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-photo-outfits/andre-cozy-v3.png",
+    "output": "site/assets/day-13/andre-cozy-v3.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-photo-outfits/hanging-clothes-v3.png",
+    "output": "site/assets/day-13/hanging-clothes-v3.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 640,
+    "height": 960,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-drawn/andre-base-drawn.png",
+    "output": "site/assets/day-13/andre-base-drawn.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-drawn/andre-sport-drawn.png",
+    "output": "site/assets/day-13/andre-sport-drawn.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-drawn/andre-casual-drawn.png",
+    "output": "site/assets/day-13/andre-casual-drawn.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-drawn/andre-cozy-drawn.png",
+    "output": "site/assets/day-13/andre-cozy-drawn.webp",
+    "format": "webp",
+    "maxSize": 768,
+    "quality": 90,
+    "width": 768,
+    "height": 768,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-13-drawn/hanging-clothes-drawn.png",
+    "output": "site/assets/day-13/hanging-clothes-drawn.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 640,
+    "height": 960,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-16/christmas-room.png",
+    "output": "site/assets/day-16/christmas-room.webp",
+    "format": "webp",
+    "maxSize": 1200,
+    "quality": 90,
+    "width": 900,
+    "height": 1200,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-16/search-items.png",
+    "output": "site/assets/day-16/search-items.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 320,
+    "height": 960,
+    "alpha": true
   }
 ]

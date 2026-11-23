@@ -1,56 +1,56 @@
-// Adapted from the owner's SpindSpiel, with accessible wheels and isolated progress.
-const LOCKER_TITLE='Die Umkleide 🔐';
-const LOCKER_CONFIG={code:'150',hint:'Dein Rekord im Bankdrücken. In Kilogramm. Dein ganzer Stolz.'};
-const LOCKER_WRONG=['Klick. Aber nicht dein Rekord.','Zu leicht. Denk an die Hantel.','Nein, so schwer war es nicht.','Fast. Oder doch nicht? Versuch es nochmal.'];
+// Day 13 paper doll: independently selected upper/lower garments on one aligned canvas.
+const LOCKER_TITLE='Drei Looks für Andre';
+const DRESS13_BASE='assets/day-13/andre-base-drawn.webp';
+const DRESS13_IMAGES=['assets/day-13/andre-sport-drawn.webp','assets/day-13/andre-casual-drawn.webp','assets/day-13/andre-cozy-drawn.webp'];
+const DRESS13_NAMES={top:['Grauer Hoodie','Streifenhemd','Weißer Hoodie'],bottom:['Sportshorts','Jeansshorts','Blaue Jeans']};
+const DRESS13_MISSIONS=[
+ {title:'Ab ins Gym!',hint:'Fürs Training: der graue Hoodie und die schwarzen Sportshorts.'},
+ {title:'Ein Date mit Katya',hint:'Für unser Date: das kurzärmelige Streifenhemd und die schwarzen Jeansshorts.'},
+ {title:'Ein gemütlicher Sonntag',hint:'Der weiße Hoodie und die blauen Jeans passen zum gemütlichen Sonntag.'}
+];
 let realLockerState=null,previewLockerState=null,lockerGame=null;
-function readLockerState(value){if(!value||typeof value!=='object')return null;return{digits:Array.from({length:3},(_,i)=>Number.isInteger(value.digits?.[i])&&value.digits[i]>=0&&value.digits[i]<=9?value.digits[i]:0),tries:Number.isInteger(value.tries)?Math.max(0,Math.min(1000000,value.tries)):0,hint:value.hint===true,done:value.done===true,earned:value.earned===true}}
+function readLockerState(value){
+ if(!value||typeof value!=='object')return null;
+ if(value.version!==3)return value.done===true||value.round===3||value.earned===true?{round:3,top:1,bottom:1,ready:false,earned:true}:null;
+ if(!Number.isInteger(value.round)||value.round<0||value.round>3)return null;
+ const valid=i=>Number.isInteger(i)&&i>=0&&i<3;
+ const top=valid(value.top)?value.top:null,bottom=valid(value.bottom)?value.bottom:null;
+ return{round:value.round,top,bottom,ready:value.ready===true&&value.round<3&&top===value.round&&bottom===value.round,earned:value.earned===true||value.round===3};
+}
 try{realLockerState=readLockerState(JSON.parse(localStorage.getItem('adv26-day13')||'null'))}catch(error){}
-function persistLocker(game){const state={digits:game.digits.slice(),tries:game.tries,hint:game.hint,done:game.done,earned:game.earned};if(game.progress===realOpened){realLockerState=state;try{localStorage.setItem('adv26-day13',JSON.stringify(state))}catch(error){}}else previewLockerState=state}
-function stopLocker(){const game=lockerGame;if(game){persistLocker(game);game.timers.forEach(clearTimeout);game.animations.forEach(animation=>animation.cancel())}lockerGame=null;$('locker-confetti').innerHTML='';$('locker-scene').classList.remove('locker-wrong')}
-function renderLocker(){
-const game=lockerGame;if(!game)return;
-for(let i=0;i<3;i++){const digit=$('locker-digit-'+i);digit.textContent=String(game.digits[i]);digit.setAttribute('aria-valuenow',String(game.digits[i]));digit.setAttribute('aria-disabled',String(game.done||game.busy));digit.setAttribute('tabindex',game.done?'-1':'0');$('locker-up-'+i).disabled=game.done||game.busy;$('locker-down-'+i).disabled=game.done||game.busy}
-$('locker-scene').classList.toggle('locker-open',game.done);$('locker-scene').classList.toggle('locker-restored',game.restored);
-$('locker-door').setAttribute('aria-hidden',String(game.done));
-$('locker-interior').setAttribute('aria-hidden',String(!game.done));
-$('locker-go').hidden=game.done;$('locker-go').disabled=game.busy;
-$('locker-tip').hidden=game.done;$('locker-tip').setAttribute('aria-expanded',String(game.hint));
-$('locker-hint').hidden=!game.hint||game.done;$('locker-hint').textContent=LOCKER_CONFIG.hint;
-$('locker-again').hidden=!game.earned||game.busy;
-$('locker-status').textContent=game.done?'Klack! Die Umkleide ist offen.':game.message||'Stell den Code ein: mit den Pfeilen oder per Wischen.';
+function persistLocker(g){const state={version:3,round:g.round,top:g.top,bottom:g.bottom,ready:g.ready,earned:g.earned};if(g.progress===realOpened){realLockerState=state;try{localStorage.setItem('adv26-day13',JSON.stringify(state))}catch(error){}}else previewLockerState=state}
+function clearDress13(g){g.timers.forEach(clearTimeout);g.timers.clear();g.animations.forEach(a=>a.cancel());g.animations.clear();$('dress13-effects').innerHTML='';g.advanceTimer=null;g.epoch=(g.epoch||0)+1}
+function stopLocker(){if(!lockerGame)return;persistLocker(lockerGame);clearDress13(lockerGame);lockerGame=null}
+function dress13Later(g,fn,delay){const epoch=g.epoch,id=setTimeout(()=>{g.timers.delete(id);if(lockerGame===g&&g.epoch===epoch)fn()},delay);g.timers.add(id);return id}
+function dress13Message(text){$('dress13-status').textContent=text;$('dress13-feedback').textContent=text}
+function renderLocker(){const g=lockerGame;if(!g)return;const done=g.round===3,mission=DRESS13_MISSIONS[Math.min(g.round,2)];
+ $('dress13-progress').textContent=done?'3 / 3':`Look ${g.round+1} / 3`;
+ $('dress13-mission').textContent=done?'Dein Style steht dir.':mission.title;
+ $('dress13-top').setAttribute('href',g.top===null?DRESS13_BASE:DRESS13_IMAGES[g.top]);$('dress13-bottom').setAttribute('href',g.bottom===null?DRESS13_BASE:DRESS13_IMAGES[g.bottom]);
+ $('dress13-head').setAttribute('href',DRESS13_BASE);
+ $('dress13-person').setAttribute('aria-label',`Andre: ${g.top===null?'ohne Oberteil':DRESS13_NAMES.top[g.top]}, ${g.bottom===null?'schwarze Sportshorts':DRESS13_NAMES.bottom[g.bottom]} und weiße Sneaker.`);
+ $('dress13-scene').classList.toggle('dress13-done',done);$('dress13-options').hidden=done;
+ $('dress13-reward').hidden=!done;$('dress13-again').hidden=!done;$('dress13-package').hidden=!done;
+ $('dress13-repeat-actions').hidden=!done;
+ for(const part of ['top','bottom'])for(let i=0;i<3;i++){const button=$(`dress13-${part}-${i}`);button.setAttribute('aria-pressed',String(g[part]===i));button.classList.toggle('dress13-selected',g[part]===i);button.disabled=done||g.ready||g.busy}
 }
-function startLocker(progress,replay=false){
-stopLocker();const state=progress===realOpened?realLockerState:previewLockerState;
-const done=!replay&&(state?state.done:progress.has(13));
-lockerGame={progress,digits:replay?[0,0,0]:state?state.digits.slice():[0,0,0],tries:replay?0:state?.tries||0,hint:!replay&&Boolean(state?.hint),done,earned:done||progress.has(13)||Boolean(state?.earned),busy:false,restored:done,message:'',reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,drag:null,timers:new Set(),animations:new Set()};
-if(done&&!progress.has(13)){progress.add(13);save(progress)}renderLocker();
+function startLocker(progress,replay=false){stopLocker();const saved=progress===realOpened?realLockerState:previewLockerState;
+ const state=replay?null:saved|| (progress.has(13)?{round:3,top:1,bottom:1,ready:false,earned:true}:null),round=state?.round||0;
+ lockerGame={progress,round,top:state?.top??null,bottom:state?.bottom??null,ready:state?.ready===true,done:round===3,earned:progress.has(13)||Boolean(state?.earned),busy:false,tries:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,timers:new Set(),animations:new Set(),advanceTimer:null,epoch:0};
+ if(round===3&&!progress.has(13)){progress.add(13);save(progress)}$('dress13-package').innerHTML=art(12);dress13Message(round===3?'Drei Looks, dreimal gut angezogen.':lockerGame.ready?'Passt perfekt! Weiter zum nächsten Look.':'Wähle ein Oberteil und eine Hose.');renderLocker();if(lockerGame.ready)queueDress13Advance(lockerGame);
 }
-function setLockerDigit(index,delta,absolute=false){
-const game=lockerGame;if(!game||game.done||game.busy||!Number.isInteger(index)||index<0||index>2||!Number.isInteger(delta))return;
-game.digits[index]=((absolute?delta:game.digits[index]+delta)%10+10)%10;game.message='';persistLocker(game);renderLocker();
-if(!game.reduced){const animation=$('locker-digit-'+index).animate([{transform:`translateY(${delta>0?10:-10}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:150});game.animations.add(animation);animation.onfinish=()=>game.animations.delete(animation)}
+function chooseDress13(part,index){const g=lockerGame;if(!g||g.done||g.ready||g.busy||!['top','bottom'].includes(part)||!Number.isInteger(index)||index<0||index>2)return;g[part]=index;persistLocker(g);dress13Message(`${DRESS13_NAMES[part][index]} ausgewählt.`);renderLocker();if(g.top!==null&&g.bottom!==null)submitLocker()}
+function reactDress13(g,success){if(g.reduced)return;const node=$('dress13-person');const animation=node.animate(success?[{transform:'translateY(0)'},{transform:'translateY(-5px)',offset:.45},{transform:'translateY(0)'}]:[{transform:'rotate(0)'},{transform:'rotate(-2deg)',offset:.4},{transform:'rotate(0)'}],{duration:success?480:420,easing:'ease-in-out'});g.animations.add(animation);animation.onfinish=()=>g.animations.delete(animation)}
+function submitLocker(){const g=lockerGame;if(!g||g.done||g.ready||g.busy||g.top===null||g.bottom===null)return;
+ if(g.top!==g.round||g.bottom!==g.round){g.tries++;dress13Message(g.tries>=2?DRESS13_MISSIONS[g.round].hint:'Ein mutiger Mix! Passt das schon zu dieser Mission?');reactDress13(g,false);renderLocker();return}
+ g.ready=true;g.busy=false;g.tries=0;reactDress13(g,true);
+ if(g.round===2){g.round=3;g.done=true;g.earned=true;g.ready=false;g.progress.add(13);save(g.progress);grid();dress13Message('Drei Looks, dreimal gut angezogen.');if(!g.reduced)for(let i=0;i<10;i++){const spark=document.createElement('i');spark.className='dress13-spark';spark.style.left=(20+Math.random()*60)+'%';spark.style.top=(25+Math.random()*45)+'%';$('dress13-effects').appendChild(spark);const a=spark.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,offset:.25},{opacity:0,transform:'translateY(-30px) scale(.3)'}],{duration:850,delay:i*30});g.animations.add(a);a.onfinish=()=>{spark.remove();g.animations.delete(a)}}}
+ else dress13Message('Passt perfekt! Dieser Look ist bereit.');persistLocker(g);renderLocker();
+ if(g.done){const focus=()=>{$('dress13-reward').focus({preventScroll:true});$('dress13-reward').scrollIntoView({block:'nearest'})};if(g.reduced)focus();else dress13Later(g,focus,650)}else queueDress13Advance(g);
 }
-function lockerConfetti(game){if(game.reduced)return;for(let i=0;i<28;i++){const node=document.createElement('i');node.className='locker-confetto';node.style.left=35+Math.random()*30+'%';node.style.top='42%';node.style.background=['#ffc872','#e88a6a','#c8e0a8','#fff1d6','#b58cff'][i%5];$('locker-confetti').appendChild(node);const dx=(Math.random()-.5)*230;const animation=node.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${dx*.7}px,-95px) rotate(180deg)`,opacity:1,offset:.35},{transform:`translate(${dx}px,180px) rotate(480deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'ease-out'});game.animations.add(animation);animation.onfinish=()=>{node.remove();game.animations.delete(animation)}}}
-async function submitLocker(){
-const game=lockerGame;if(!game||game.done||game.busy)return;
-if(game.digits.join('')!==LOCKER_CONFIG.code){game.message=LOCKER_WRONG[game.tries%LOCKER_WRONG.length];game.tries=Math.min(1000000,game.tries+1);if(game.tries>=3)game.hint=true;persistLocker(game);renderLocker();if(!game.reduced){$('locker-scene').classList.remove('locker-wrong');void $('locker-scene').offsetWidth;$('locker-scene').classList.add('locker-wrong')}return}
-game.busy=true;game.drag=null;renderLocker();
-try{const image=$('locker-art');if(image.decode)await image.decode()}catch(error){if(lockerGame===game){game.busy=false;game.message='Die Illustration lädt noch. Bitte versuch es gleich noch einmal.';renderLocker()}return}
-if(lockerGame!==game)return;
-game.done=true;game.earned=true;game.restored=false;game.progress.add(13);save(game.progress);persistLocker(game);grid();renderLocker();lockerConfetti(game);
-const finish=()=>{if(lockerGame!==game)return;game.busy=false;renderLocker();$('locker-interior').focus({preventScroll:true})};
-if(game.reduced)finish();else{const timer=setTimeout(()=>{game.timers.delete(timer);finish()},1000);game.timers.add(timer)}
-}
-function initLocker(){
-for(let i=0;i<3;i++){
-$('locker-up-'+i).onclick=()=>setLockerDigit(i,1);$('locker-down-'+i).onclick=()=>setLockerDigit(i,-1);
-const digit=$('locker-digit-'+i);
-digit.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','Home','End'].includes(event.key)||/^[0-9]$/.test(event.key)){event.preventDefault();if(event.key==='ArrowUp')setLockerDigit(i,1);else if(event.key==='ArrowDown')setLockerDigit(i,-1);else setLockerDigit(i,event.key==='Home'?0:event.key==='End'?9:Number(event.key),true)}else if(event.key==='Enter'){event.preventDefault();submitLocker()}});
-digit.addEventListener('pointerdown',event=>{const game=lockerGame;if(!game||game.busy||game.done||event.button>0)return;game.drag={index:i,id:event.pointerId,y:event.clientY};digit.setPointerCapture(event.pointerId)});
-digit.addEventListener('pointermove',event=>{const game=lockerGame,drag=game?.drag;if(!drag||drag.id!==event.pointerId||drag.index!==i)return;const dy=event.clientY-drag.y;if(Math.abs(dy)>18){setLockerDigit(i,dy<0?1:-1);drag.y=event.clientY}});
-for(const type of ['pointerup','pointercancel','lostpointercapture'])digit.addEventListener(type,()=>{if(lockerGame)lockerGame.drag=null});
-}
-$('locker-go').onclick=submitLocker;
-$('locker-tip').onclick=()=>{const game=lockerGame;if(!game||game.done)return;game.hint=!game.hint;persistLocker(game);renderLocker()};
-$('locker-again').onclick=()=>{const game=lockerGame;if(!game||game.busy)return;const progress=game.progress;startLocker(progress,true);persistLocker(lockerGame);$('locker-digit-0').focus({preventScroll:true})};
+function queueDress13Advance(g){if(lockerGame!==g||!g.ready||g.done||g.advanceTimer||document.hidden)return;g.advanceTimer=dress13Later(g,()=>{g.advanceTimer=null;if(document.hidden)return;if(!$('card').classList.contains('on')){queueDress13Advance(g);return}nextDress13()},g.reduced?900:1150)}
+function nextDress13(){const g=lockerGame;if(!g||!g.ready||g.done)return;clearDress13(g);g.round++;g.top=null;g.bottom=null;g.ready=false;g.tries=0;persistLocker(g);dress13Message('Wähle ein Oberteil und eine Hose.');renderLocker();$('dress13-mission').focus({preventScroll:true})}
+function initLocker(){for(const part of ['top','bottom'])for(let i=0;i<3;i++)$(`dress13-${part}-${i}`).onclick=()=>chooseDress13(part,i);
+ $('dress13-again').onclick=()=>{const g=lockerGame;if(!g)return;const p=g.progress;startLocker(p,true);persistLocker(lockerGame);$('card').scrollTop=0;$('dress13-mission').focus({preventScroll:true})};
+ document.addEventListener('visibilitychange',()=>{const g=lockerGame;if(!g)return;if(document.hidden){clearDress13(g);g.busy=false;renderLocker()}else if(g.ready)queueDress13Advance(g)})
 }

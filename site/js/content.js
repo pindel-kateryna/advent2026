@@ -13,10 +13,10 @@ const D=[
 ["Braun, süß und rucksacktauglich. Der Notvorrat für Tage mit wenig Nerven.",P(10)],
 ["Etwas zum Zergehen – im Mund, nicht in der Tasche. Bitte nicht in der Sonne parken.",P(11)],
 ["Kakao-Energie in kompakter Form. Das Sofa kann zusehen.",P(12)],
-["Für den seltenen Fall, dass das Sofa wieder stärker ist als du.",P(13)],
+["Drei Looks für Andre",P(13)],
 ["Ein kleines Genuss-Geheimnis",P(14)],
 ["Eine funkelnde Spur",P(15)],
-["Das Croissant hat heute trainingsfrei. Zeit für Plan B.",P(16)],
+["Ein kleines Weihnachtsdurcheinander",P(16)],
 ["Hier fehlt noch der letzte Schliff …",P(17)],
 ["Bereit für einen kleinen Höhenflug?",P(18)],
 ["Zum Reinbeißen zwischen zwei Sätzen. Der Pump sagt danke.",P(19)],
@@ -80,7 +80,7 @@ const MATCH_TITLE='Bärchen sammeln, Päckchen öffnen! 🤎';
 const MATCH_ROOT='assets/day-10/';
 const MIRROR_TITLE='Beschlagener Spiegel ✨';
 const MIRROR_STEPS=['Der Spiegel ist beschlagen. Wisch mit dem Finger darüber.','Da ist etwas … wisch weiter.','Fast frei. Man ahnt schon, was da steht.','Gleich hast du es.'];
-const DAY_MEDIA={1:'pirate',3:'bear',4:'elixir',5:'lotus',6:'massage',7:'movie',8:'tree',9:'energy',10:'match',12:'cookie',13:'locker',14:'snack',17:'syrniki',18:'rocket',20:'wash',21:'taste',22:'mouse22'};
+const DAY_MEDIA={1:'pirate',3:'bear',4:'elixir',5:'lotus',6:'massage',7:'movie',8:'tree',9:'energy',10:'match',12:'cookie',13:'locker',14:'snack',16:'tidy',17:'syrniki',18:'rocket',20:'wash',21:'taste',22:'mouse22'};
 
 // Day 8: room-relative star positions and bulb centers on the supplied full images.
 const TREE_ROOT='assets/day-08/';

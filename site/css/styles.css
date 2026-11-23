@@ -711,3 +711,40 @@ body.gift-scroll-locked{position:fixed;top:var(--calendar-top,0px);left:0;right:
 .taste-scene:not(.taste-shuffling) .taste-cup{transition:none}
 .taste-complete .taste-cup{top:24%}
 #taste-reward{background:#30273b;color:#f8eed7}#taste-reward h2{color:#ffc872}
+/* Day 13: one continuous room with native garment buttons on its wooden rack. */
+.dress13-brief{text-align:center}.dress13-brief h3{font:800 19px/1.3 Nunito,system-ui;margin:0 0 7px;color:var(--gold)}.dress13-brief p{font-size:15px;line-height:1.5;margin:0;color:var(--mute)}
+.dress13-play{display:block;width:100%}.dress13-scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3/4;width:100%;border-radius:15px;background:#46304a}
+.dress13-room{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dress13-person{position:absolute;left:-68%;top:12%;width:190%;height:84%;pointer-events:none;transform-origin:50% 85%;filter:drop-shadow(0 4px 2px #32223744);z-index:2}
+.dress13-options{position:absolute;inset:0;pointer-events:none;z-index:1}
+.dress13-choice{position:absolute;display:block;width:21%;height:15.5%;min-width:48px;min-height:48px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.dress13-choice svg{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 3px 2px #26142566)}
+.dress13-choice:focus-visible{outline:3px solid var(--gold);outline-offset:1px}.dress13-choice.dress13-selected svg{filter:drop-shadow(0 0 2px #ffdf9a) drop-shadow(0 0 5px #ffc872aa)}.dress13-choice:disabled{opacity:1;cursor:default}
+.dress13-feedback{text-align:center;font-size:15px;line-height:1.5;min-height:2.8em;color:var(--mint,#c8e0a8)}.dress13-reward{background:#30273b}.dress13-reward h2{color:var(--gold)}
+.dress13-effects{position:absolute;inset:0;pointer-events:none;z-index:3}.dress13-spark{position:absolute;width:7px;height:7px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.dress13-package{position:absolute;right:8%;bottom:3%;width:26%;height:22%;pointer-events:none;z-index:3}.dress13-package svg{width:100%;height:100%}.dress13-options[hidden],.dress13-package[hidden]{display:none!important}
+
+/* Day 16: one illustrated room, three independent finds. */
+.tidy-progress-row{text-align:center;margin:0 0 12px}
+.tidy-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0 0 22px}
+.tidy-list li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px;color:var(--cream,#f7ecd1);border-bottom:2px solid transparent;padding:6px 2px}
+.tidy-list li.is-found{border-color:#c8dda5;color:#c8dda5}
+.tidy-sample{display:block;width:64px;height:64px;overflow:hidden;pointer-events:none}
+.tidy-check{position:absolute;right:8px;top:5px;color:#c8dda5;font-weight:800}
+.tidy-scene{position:relative;isolation:isolate;aspect-ratio:3/4;width:100%;border-radius:18px;overflow:hidden;background:#302237}
+.tidy-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.tidy-find{position:absolute;z-index:2;transform:translate(-50%,-50%);width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:2px solid transparent;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tidy-find:focus-visible{outline:3px solid #ffcf78;outline-offset:3px;background:#ffcf7822}
+.tidy-marker{display:none;position:absolute;right:-4px;top:-5px;width:22px;height:22px;border-radius:50%;background:#c8dda5;color:#302237;font:800 16px/22px sans-serif}
+.tidy-found{border-color:#c8dda5;background:#c8dda51a;cursor:default}
+.tidy-found .tidy-marker{display:block}
+.tidy-hinted{border-color:#ffcf78;box-shadow:0 0 0 8px #ffcf7833,0 0 22px #ffcf78;animation:tidy-hint 1s ease-in-out 2}
+.tidy-effects{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tidy-spark{position:absolute;width:8px;height:8px;background:#ffcf78;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%);pointer-events:none}
+.tidy-package{position:absolute;bottom:1%;left:43%;width:18%;height:14%;z-index:1;pointer-events:none;filter:drop-shadow(0 0 12px #ffcf7866)}
+.tidy-package svg{width:100%;height:100%}
+.tidy-reward h2{font-size:clamp(22px,4vw,30px);color:#ffcf78;margin:0 0 12px}
+.tidy [hidden]{display:none!important}
+@keyframes tidy-hint{50%{box-shadow:0 0 0 12px #ffcf7822,0 0 28px #ffcf78}}
+@media(max-width:400px){.tidy-list{gap:4px}.tidy-list li{font-size:14px}.tidy-sample{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.tidy-hinted{animation:none}}

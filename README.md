@@ -19,9 +19,10 @@ advent2026/
 │   ├── js/day10.js           Три в ряд із мальованими ведмедиками
 │   ├── js/day11.js           Запітніле дзеркало: стирання туману
 │   ├── js/day12.js           Три натискання й розламування печива
-│   ├── js/day13.js           Шафка із тризначним кодовим замком
+│   ├── js/day13.js           Три образи для Andre: верх і низ окремими шарами
 │   ├── js/day14.js           Schiebepuzzle 3x3: secret snack illustration
 │   ├── js/day15.js           З’єднання точок: таємний золотистий контур
+│   ├── js/day16.js           Пошук чашки, пряника й ведмедика в різдвяній кімнаті
 │   ├── js/day17.js           Вільне малювання шоколадом по сирниках
 │   ├── js/day18.js           Andre rocket: three timing hits and calm mode
 │   ├── js/day20.js           Catch your style: spinning laundry game
