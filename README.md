@@ -25,10 +25,13 @@ advent2026/
 │   ├── js/day16.js           Пошук чашки, пряника й ведмедика в різдвяній кімнаті
 │   ├── js/day17.js           Вільне малювання шоколадом по сирниках
 │   ├── js/day18.js           Andre rocket: three timing hits and calm mode
+│   ├── js/day19.js           Острів скарбів: «гаряче-холодне», три скрині з желейками
 │   ├── js/day20.js           Catch your style: spinning laundry game
 │   ├── js/day21.js           Три чашечки: запам’ятати й повернути символи
 │   ├── js/day22.js           Знайти три різні сліди різдвяного гостя
-│   └── assets/day-01…22/     Легкі WebP за днями; день 2 використовує емодзі
+│   ├── js/day23.js           Хмаринки для какао: п’ять влучань без штрафів
+│   ├── js/day24.js           Three riddles and an animated Christmas safe
+│   └── assets/day-01…24/     Легкі WebP за днями; день 2 використовує емодзі
 ├── references/               Лише локальні матеріали, виключені з Git
 │   ├── photos/               Особисті вихідні фото Andre та Katya
 │   ├── original-assets/      Незмінені оригінали ілюстрацій за днями

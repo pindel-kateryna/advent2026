@@ -748,3 +748,97 @@ body.gift-scroll-locked{position:fixed;top:var(--calendar-top,0px);left:0;right:
 @keyframes tidy-hint{50%{box-shadow:0 0 0 12px #ffcf7822,0 0 28px #ffcf78}}
 @media(max-width:400px){.tidy-list{gap:4px}.tidy-list li{font-size:14px}.tidy-sample{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){.tidy-hinted{animation:none}}
+
+/* Day 23: clouds and cocoa share one responsive coordinate system. */
+.cocoa-scene{position:relative;isolation:isolate;aspect-ratio:1;width:100%;overflow:hidden;border-radius:18px;background:#472d40}
+.cocoa-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cocoa-sprite{display:block;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.cocoa-cloud{position:absolute;top:7%;left:24%;width:27%;height:27%;min-width:44px;min-height:44px;transform:translateX(-50%);z-index:3;background:transparent;border:0;padding:0;box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cocoa-cloud:focus-visible{outline:3px solid #ffcf78;outline-offset:1px;border-radius:50%}
+.cocoa-cloud:disabled{cursor:default;opacity:1}
+.cocoa-cup{position:absolute;top:59%;left:48%;width:40%;height:40%;transform:translateX(-50%);pointer-events:none}
+.cocoa-toppings{position:absolute;inset:0;pointer-events:none}
+.cocoa-floating{position:absolute;width:20%;height:20%}
+.cocoa-floating-0{left:20%;top:17%;transform:rotate(-12deg)}
+.cocoa-floating-1{left:36%;top:13%;transform:rotate(15deg)}
+.cocoa-floating-2{left:44%;top:22%;transform:rotate(-8deg)}
+.cocoa-floating-3{left:28%;top:24%;transform:rotate(25deg)}
+.cocoa-floating-4{left:12%;top:23%;transform:rotate(-25deg)}
+.cocoa-drop{position:absolute;z-index:2;top:23%;width:9%;height:9%;transform:translate(-50%,-50%);pointer-events:none}
+.cocoa-effects{position:absolute;inset:0;z-index:4;pointer-events:none}
+.cocoa-spark{position:absolute;width:8px;height:8px;background:#ffcf78;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%)}
+.cocoa-package{position:absolute;bottom:5%;right:3%;width:20%;height:24%;pointer-events:none;filter:drop-shadow(0 0 10px #ffcf7855)}
+.cocoa-package svg{width:100%;height:100%}
+.cocoa-steps{display:flex;flex-direction:row;justify-content:center;gap:36px}
+.cocoa [hidden]{display:none!important}
+
+/* Day 24: the door is an exact crop of the painted scene, not a scene swap. */
+.safe-lock{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px}
+.safe-code{display:flex;gap:8px}
+.safe-code span{display:grid;place-items:center;width:38px;height:44px;border-radius:8px;background:#302339;color:#b4a3b8;border:1px solid #796072;font:800 26px/1 Fraunces,serif}
+.safe-code span.is-found{color:#ffcf78;border-color:#c6a06b;box-shadow:inset 0 0 12px #ffcf7812}
+.safe-scene{position:relative;isolation:isolate;perspective:700px;aspect-ratio:1;width:100%;overflow:hidden;border-radius:18px;background:#382437}
+.safe-room{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.safe-cavity,.safe-door{position:absolute;left:30%;top:44.8%;width:39.7%;height:39.3%;border-radius:7%;pointer-events:none}
+.safe-cavity{overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#66503e,#201c26 75%);box-shadow:inset 0 0 12px #120f20;display:grid;place-items:center}
+.safe-door{transform-origin:left center;backface-visibility:hidden;transition:transform 1.2s cubic-bezier(.22,.65,.2,1);z-index:2;overflow:hidden}
+.safe-door svg{display:block;width:100%;height:100%}
+.safe-opening .safe-door,.safe-complete .safe-door{transform:rotateY(-108deg)}
+.safe-package{width:66%;height:84%;filter:drop-shadow(0 0 10px #ffcf7890);transform:translateY(8%)}
+.safe-package svg{width:100%;height:100%}
+.safe-complete .safe-room{filter:brightness(1.1);transition:filter 1s}
+.safe-effects{position:absolute;inset:0;z-index:4;pointer-events:none}
+.safe-spark{position:absolute;width:9px;height:9px;background:#ffcf78;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%)}
+.safe-puzzle{padding:20px 0 0}
+.safe-puzzle h3{font:800 18px/1.45 Nunito,system-ui,sans-serif;margin:0 0 16px;color:var(--text);scroll-margin-top:130px}
+.safe-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.safe-sequence-tile{display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:100px;border-radius:10px;background:#302339;color:#ffcf78}
+.safe-sequence-tile svg{display:block;width:52px;max-width:100%;height:72px}
+.safe-sequence-tile b{font:800 17px/1.3 Nunito,system-ui,sans-serif}
+.safe-sequence-tile>span:not(.sr-only){font:800 34px/1 Fraunces,serif}
+.safe-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 10px}
+.safe-choice{min-height:50px;border:1px solid #b28d62;border-radius:12px;background:#31263c;color:#ffe5af;font:800 24px/1.3 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.safe-choice:focus-visible{outline:3px solid #ffcf78;outline-offset:3px}
+.safe-choice[aria-disabled=true]{opacity:.65;cursor:default}
+.safe-ornament-choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.safe-choice svg{width:100%;height:auto;display:block;pointer-events:none}
+.safe-puzzle-caption{font-size:15px;color:var(--mute);margin:0}
+.safe-starfield{display:block;width:100%;max-width:300px;margin:0 auto}
+.safe-status{color:var(--mint);font:600 15px/1.5 Nunito,system-ui,sans-serif;margin:0;min-height:0}
+.safe-status:empty{display:none}
+.safe-reward h2{font:800 24px/1.35 Fraunces,serif;color:#ffcf78;margin:0 0 16px}
+.safe-reward p{margin:10px 0}
+.safe [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.safe-door,.safe-complete .safe-room{transition:none}}
+/* Day 19: hot-and-cold treasure island */
+.treasure-progress-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.treasure-gem{width:16px;height:18px;border-radius:50% 50% 45% 45%;background:#3a2c45;border:1px solid #796072;transition:background .3s,border-color .3s}
+.treasure-gem.is-found{background:#ffd36b;border-color:#c6a06b;box-shadow:0 0 8px #ffcf7866}
+.treasure-gem:nth-of-type(2).is-found{background:#e8493f}.treasure-gem:nth-of-type(3).is-found{background:#3fae6a}.treasure-gem:nth-of-type(4).is-found{background:#f5a623}
+.treasure-scene{position:relative;isolation:isolate;aspect-ratio:1;width:100%;overflow:hidden;border-radius:18px;background:#2a1c3c;outline:none}
+.treasure-map{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.treasure-spot{position:absolute;width:14%;height:12%;min-width:44px;min-height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,#c79a5c 0 38%,transparent 40%);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2}
+.treasure-spot::before,.treasure-spot::after{content:"";position:absolute;left:50%;top:50%;width:34%;height:5px;border-radius:3px;background:#a2462f;transform:translate(-50%,-50%) rotate(45deg);transition:opacity .2s}
+.treasure-spot::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.treasure-spot:focus-visible{outline:3px solid #ffcf78;outline-offset:1px}
+.treasure-spot[data-heat]:not([data-heat=""])::before,.treasure-spot[data-heat]:not([data-heat=""])::after{opacity:0}
+.treasure-spot[data-heat]:not([data-heat=""]){cursor:default;background:radial-gradient(ellipse at 50% 55%,#6b4628 0 30%,#a5764a 32% 40%,transparent 42%)}
+.treasure-heat{position:relative;z-index:1;padding:1px 6px;border-radius:8px;font:800 11px/1.3 Nunito,system-ui,sans-serif;color:#fff;letter-spacing:.2px}
+.treasure-heat:empty{display:none}
+.treasure-spot[data-heat="1"] .treasure-heat{background:#d8432f}
+.treasure-spot[data-heat="2"] .treasure-heat{background:#e08a2a}
+.treasure-spot[data-heat="3"] .treasure-heat{background:#4b7fae}
+.treasure-spot-chest{position:absolute;inset:6%;width:88%;height:88%;opacity:0;transform:scale(.4) translateY(20%);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.treasure-spot[data-heat="0"] .treasure-spot-chest{opacity:1;transform:none;filter:drop-shadow(0 0 6px #ffcf78aa)}
+.treasure-spot.treasure-hinted:not([data-heat="0"]){animation:treasure-glow 1.1s ease-in-out infinite}
+@keyframes treasure-glow{50%{box-shadow:0 0 0 4px #ffcf7866,0 0 16px #ffcf78aa}}
+.treasure-finale{position:absolute;inset:0;z-index:3}
+.treasure-andre{position:absolute;left:-4%;bottom:0;width:62%;height:auto;pointer-events:none;animation:treasure-rise .7s cubic-bezier(.25,1.3,.5,1) both}
+.treasure-big-chest{position:absolute;right:6%;bottom:12%;width:50%;height:auto;filter:drop-shadow(0 0 14px #ffcf7880);animation:treasure-rise .7s .15s cubic-bezier(.25,1.3,.5,1) both}
+@keyframes treasure-rise{from{opacity:0;transform:translateY(18%) scale(.9)}}
+.treasure-done .treasure-map{filter:brightness(.8)}
+.treasure-effects{position:absolute;inset:0;z-index:4;pointer-events:none}
+.treasure-spark{position:absolute;width:9px;height:9px;background:#ffcf78;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%)}
+.treasure-status{font:800 15px/1.5 Nunito,system-ui,sans-serif;color:var(--gold);text-align:center;margin:0;min-height:1.5em}
+.treasure [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.treasure-andre,.treasure-big-chest,.treasure-spot.treasure-hinted{animation:none}.treasure-spot-chest{transition:none}}

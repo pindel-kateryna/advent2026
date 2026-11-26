@@ -33,7 +33,9 @@
 | 21 | Три раунди пам’яті з чашечками та перемішуванням | `site/assets/day-21/`: чашка, стіл і гірлянда за днем 22; SVG-символи |
 | 22 | Знайти вушка, хвостик і лапку та зустріти різдвяного гостя | `site/assets/day-22/` |
 | 16 | Знайти чашку, пряника й ведмедика у різдвяній кімнаті; відкрити пакуночок 16 | `site/assets/day-16/` |
-| 19, 23, 24 | Default messages from D | No separate game yet |
+| 23 | П’ять маршмелоу в какао: гра на влучність із рухомою хмаринкою | `site/assets/day-23/` |
+| 24 | Three visual riddles reveal a code and open a safe with closed package 24 | `site/assets/day-24/` |
+| 19 | Default messages from D | No separate game yet |
 
 ## Таємний різдвяний гість — день 22
 
@@ -208,3 +210,22 @@ Browser QA: 390x844 normal rotation, miss/resume, Space-key catch, door opening 
 `adv26-day16` зберігає множину знайдених предметів та отриманий подарунок. Частковий стан відновлюється; «Nochmal suchen» очищає тільки знахідки цього дня, залишаючи отриманий доступ та інші дні. Пробний режим окремий. Після завершення з’являється закритий пакуночок 16 із текстом «Alles gefunden. Jetzt wird’s gemütlich!» / «Such dein Päckchen Nummer 16.»
 
 Ілюстрації створені вбудованим imagegen за сценами днів 7–8; оригінали й точні промпти: `references/original-assets/day-16/`. Вебкопії WebP: 132 КБ сцена та 44 КБ прозорі зразки, завантажуються при відкритті дня. Скриншоти мобільного, проміжного й фінального станів: `references/qa/day16-tidy/`.
+
+## День 23 — Хмаринки для какао
+
+`site/js/day23.js`: рухома хмаринка скидає один маршмелоу після натискання на неї або «Plumps!». П’ять влучань відкривають пакуночок 23. Позиція чашки змінюється після влучань, швидкість хмаринки зростає й трохи коливається. Промах підстрибує на столі; штрафів, таймера й програшу немає. Одночасно падає лише один шматочок; повторний запуск під час падіння ігнорується. При закритті або приховуванні вкладки рух і незавершене падіння скасовуються, стабільний рахунок зберігається.
+
+Кнопку «In Ruhe spielen» прибрано. При prefers-reduced-motion рух вимкнений: кнопки Links/Rechts пересувають хмаринку над чашкою, без польоту й іскор. Повідомлення про промахи та влучання лишилися тільки для скринрідера; візуально показується рахунок над сценою. Enter/Space працюють на справжніх кнопках, статус повідомляє результат скринрідеру. `adv26-day23` зберігає рахунок, отриманий подарунок і спокійний режим; «Nochmal spielen» очищає тільки цю гру, залишаючи доступ до подарунка й інші дні. Пробний прогрес ізольований.
+
+Нові ілюстрації створені вбудованим imagegen за графікою дня 22. Оригінали й точні промпти: `references/original-assets/day-23/`. Оптимізовані WebP у `site/assets/day-23/`: фон 36 КБ, прозорий набір чашки/хмаринки/маршмелоу 80 КБ. Вони завантажуються при відкритті дня. Скриншоти: `references/qa/day23-cocoa/`. Автотести перевіряють влучання, промахи, швидкість, подвійну активацію, відновлення, повторну гру, зменшений рух, очищення таймерів, ізоляцію перегляду та календарний доступ.
+
+## Day 24 - Secret Christmas code
+
+`site/js/day24.js`: three sequential visual riddles: extend the sequence 1, 3, 5; find an ornament with a different shape; count six five-pointed stars among baubles and four-pointed glints. Correct answers reveal code 746. Wrong answers and hints never remove progress; no timer or loss. Native buttons support touch, Enter/Space, focus outlines and screen-reader messages. Repeated activation during confirmation is ignored.
+
+The safe door is an exact SVG crop of the room illustration, animated as an independent rotateY layer. Behind it is a dark cavity containing a closed numbered package 24. Neither the belt nor its brand is shown. Reduced motion skips transitions and particles. Partial/completed progress is stored in `adv26-day24`; the earned result is saved before the opening animation. Replay resets only the riddles and preserves all earned gifts. Preview progress remains separate.
+
+Artwork generated with built-in imagegen using day 16 as the reference. Original and exact prompt: `references/original-assets/day-24/`. Runtime image: 960x960 WebP, 68 KB, loaded on opening this day. Puzzles/effects are SVG/CSS. Screenshots: `references/qa/day24-safe/`. Tests cover answers, errors, hints, rapid activation, persistence, closing during opening, reduced motion, replay and date gating.
+
+
+День 19 використовує `site/js/day19.js`: острів скарбів у стилі «гаряче-холодне». На острові 12 хрестиків (поле 4 × 3), у кожному раунді одна прихована скриня з желейками. Копання показує «heiß» (сусіднє поле, також по діагоналі), «warm» (два кроки) або «kalt». Штрафів і таймера немає; кнопка «Ein kleiner Tipp?» підсвічує поля поруч зі скринею. Після трьох скринь з’являється Andre-пірат (`assets/day-01/andre-pirate.webp`, завантажується лише при відкритті дня 19) і велика скриня з номером 19. Сцена намальована вбудованим SVG, нових файлів картинок немає. `adv26-day19` зберігає кількість знайдених скринь; повторна гра скидає лише цей день.

@@ -698,5 +698,35 @@
     "width": 320,
     "height": 960,
     "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-23/cozy-table.png",
+    "output": "site/assets/day-23/cozy-table.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 960,
+    "height": 960,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-23/cocoa-sprites-transparent.png",
+    "output": "site/assets/day-23/cocoa-sprites.webp",
+    "format": "webp",
+    "maxSize": 1440,
+    "quality": 90,
+    "width": 1440,
+    "height": 480,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-24/christmas-safe.png",
+    "output": "site/assets/day-24/christmas-safe.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 960,
+    "height": 960,
+    "alpha": false
   }
 ]
