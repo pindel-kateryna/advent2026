@@ -151,3 +151,4 @@ $('tree-again').onclick = () => {
 };
 
 }
+markDayScript(8);

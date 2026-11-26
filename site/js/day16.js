@@ -22,3 +22,4 @@ function collectTidy(id){const g=tidyGame;if(!g||g.done||!TIDY_IDS.includes(id)|
 }
 function hintTidy(){const g=tidyGame;if(!g||g.done)return;clearTidyActivity(g);g.hint=TIDY_IDS.find(id=>!g.found.has(id));$('tidy-status').textContent='Hier versteckt sich noch etwas. Schau auf die leuchtende Stelle.';renderTidy();tidyLater(g,()=>{g.hint=null;renderTidy()},2600)}
 function initTidy(){for(const id of TIDY_IDS)$('tidy-find-'+id).onclick=()=>collectTidy(id);$('tidy-tip').onclick=hintTidy;$('tidy-again').onclick=()=>{if(!tidyGame)return;const p=tidyGame.progress;startTidy(p,true);persistTidy(tidyGame);$('card').scrollTop=0;$('tidy-scene').focus({preventScroll:true})};document.addEventListener('visibilitychange',()=>{const g=tidyGame;if(g&&document.hidden){clearTidyActivity(g);renderTidy()}})}
+markDayScript(16);

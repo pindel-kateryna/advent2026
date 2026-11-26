@@ -33,3 +33,4 @@ $('rocket-calm').onclick=()=>{const game=rocketGame;if(!game||game.done||game.la
 $('rocket-again').onclick=()=>{if(!rocketGame)return;const progress=rocketGame.progress;startRocket(progress,true);persistRocket(rocketGame);$('rocket-timing').classList.remove('rocket-hit','rocket-miss');$('card').scrollTop=0;$('rocket-tap').focus({preventScroll:true})};
 document.addEventListener('visibilitychange',()=>{const game=rocketGame;if(!game)return;game.hidden=document.hidden===true;if(game.hidden){if(game.frame!==null)cancelAnimationFrame(game.frame);game.frame=null;persistRocket(game)}else runRocket(game)});
 }
+markDayScript(18);

@@ -1,8 +1,11 @@
+// Day scripts call markDayScript(n) as their last line; app.js then runs that day's init.
+const loadedDayScripts=new Set();
+function markDayScript(n){loadedDayScripts.add(n);if(typeof onDayScript==='function')onDayScript(n)}
 // Decode a day's illustrated layers before showing its card. Other days stay unloaded.
 const decodedGiftImages=new WeakMap();
 let calendarScrollLock=null;
 function prepareGiftMedia(day){
-const section=$(DAY_MEDIA[day]);if(!section)return null;
+const section=DAYS[day]&&$(DAYS[day].panel);if(!section)return null;
 const pending=[];
 const prepare=image=>{
 const source=image.getAttribute?.('src')||image.src;if(!source||typeof image.decode!=='function'||decodedGiftImages.get(image)===source)return;

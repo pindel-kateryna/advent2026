@@ -52,3 +52,4 @@ if(game.reduced){if(game.added.size===3)win();finish();return}
 if(game.added.size===3){elixirLater(game,()=>{$('elixir-scene').classList.add('elixir-burst');elixirParticles(game,true,item.color)},650);elixirLater(game,win,950);elixirLater(game,finish,1800)}else elixirLater(game,finish,600);
 }
 function initElixir(){ELIXIR_INGREDIENTS.forEach((item,index)=>{$('elixir-ingredient-'+index).onclick=()=>addElixir(item.id)});$('elixir-again').onclick=()=>{const game=elixirGame;if(!game||game.busy)return;const progress=game.progress;startElixir(progress,true);persistElixir(elixirGame);$('elixir-ingredient-0').focus({preventScroll:true})}}
+markDayScript(4);

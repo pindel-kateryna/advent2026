@@ -68,7 +68,6 @@ const COPY={
   "movieInvitationCopy": "Du suchst den Film aus. Gekuschelt wird sowieso. Such dein Päckchen Nummer 07."
 };
 
-// Sections whose images are loaded only when that gift is opened.
 const ENERGY_TITLE='Neue Energie für Andre! ⚡';
 const ENERGY_WIN='';
 const ENERGY_HELP='';
@@ -80,7 +79,6 @@ const MATCH_TITLE='Bärchen sammeln, Päckchen öffnen! 🤎';
 const MATCH_ROOT='assets/day-10/';
 const MIRROR_TITLE='Beschlagener Spiegel ✨';
 const MIRROR_STEPS=['Der Spiegel ist beschlagen. Wisch mit dem Finger darüber.','Da ist etwas … wisch weiter.','Fast frei. Man ahnt schon, was da steht.','Gleich hast du es.'];
-const DAY_MEDIA={1:'pirate',3:'bear',4:'elixir',5:'lotus',6:'massage',7:'movie',8:'tree',9:'energy',10:'match',12:'cookie',13:'locker',14:'snack',16:'tidy',17:'syrniki',18:'rocket',19:'treasure',20:'wash',21:'taste',22:'mouse22',23:'cocoa',24:'safe'};
 
 // Day 8: room-relative star positions and bulb centers on the supplied full images.
 const TREE_ROOT='assets/day-08/';

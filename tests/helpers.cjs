@@ -5,7 +5,11 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
 const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-const code = [...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(match => fs.readFileSync(path.join(SITE, match[1].split('?')[0]), 'utf8')).join('\n');
+// The page loads only the core scripts; day scripts arrive on demand, so the harness appends them after app.js
+// the same way a browser runs them later (each ends with markDayScript, which runs the day's init).
+const coreScripts = [...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(match => match[1].split('?')[0]);
+const dayScripts = fs.readdirSync(path.join(SITE, 'js')).filter(name => /^day\d\d\.js$/.test(name)).sort().map(name => 'js/' + name);
+const code = [...coreScripts, ...dayScripts].map(file => fs.readFileSync(path.join(SITE, file), 'utf8')).join('\n');
 
 function setup({ reduced = true, preview = true, storage = new Map() } = {}) {
   const ids = {}, requests = [], writes = [], timers = new Map(), frames = new Map();
@@ -71,7 +75,7 @@ function setup({ reduced = true, preview = true, storage = new Map() } = {}) {
     if (!voidTags.has(tag) && !raw.endsWith('/>')) stack.push(node);
   }
   document = {
-    documentElement:root.children[0], activeElement: null, listeners: {}, body: root.children[0].children.find(x => x.tag === 'body'),
+    documentElement:root.children[0], activeElement: null, listeners: {}, body: root.children[0].children.find(x => x.tag === 'body'), head: root.children[0].children.find(x => x.tag === 'head'),
     getElementById(id) { if(!id)return null; if(ids[id])return ids[id]; const find=node=>{if(node.id===id)return node;for(const child of node.children){const found=find(child);if(found)return found}return null};return find(root); }, createElement: element,
     querySelectorAll(selector) { return root.querySelectorAll(selector); },
     addEventListener(type, fn) { const previous=this.listeners[type]; this.listeners[type] = previous ? (...args)=>{previous(...args);fn(...args);} : fn; }

@@ -40,3 +40,4 @@ function initCookie(){
 $('cookie-tap').onclick=tapCookie;
 $('cookie-again').onclick=()=>{const game=cookieGame;if(!game||game.busy)return;const progress=game.progress;startCookie(progress,true);persistCookie(cookieGame);$('cookie-tap').focus({preventScroll:true})};
 }
+markDayScript(12);

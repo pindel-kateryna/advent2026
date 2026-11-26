@@ -36,3 +36,4 @@ field.addEventListener('blur',()=>{if(syrnikiGame?.keyboard)endSyrnikiStroke()})
 $('syrniki-clear').onclick=()=>{if(!syrnikiGame||syrnikiGame.done)return;syrnikiGame.strokes=[];syrnikiGame.current=null;syrnikiGame.pointer=null;syrnikiGame.keyboard=false;paintSyrniki();renderSyrniki();persistSyrniki(syrnikiGame);$('syrniki-status').textContent='Der Teller ist wieder frei. Male mindestens drei längere Striche.'};
 $('syrniki-finish').onclick=finishSyrniki;$('syrniki-again').onclick=()=>{if(!syrnikiGame)return;const progress=syrnikiGame.progress;startSyrniki(progress,true);persistSyrniki(syrnikiGame);field.focus({preventScroll:true});$('card').scrollTop=0};
 }
+markDayScript(17);

@@ -128,3 +128,4 @@ $('energy-calm').onclick=()=>{const game=energyGame;if(!game||game.count===5)ret
 $('energy-again').onclick=()=>{const game=energyGame;if(!game)return;const progress=game.progress,calm=game.calm;startEnergy(progress,true);energyGame.calm=calm;persistEnergy(energyGame);renderEnergy();$('energy-start').focus({preventScroll:true});$('card').scrollTop=0};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseEnergy()});
 }
+markDayScript(9);

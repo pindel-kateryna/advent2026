@@ -38,3 +38,4 @@ for(let i=0;i<TREASURE_COLS*TREASURE_ROWS;i++)$('treasure-spot-'+i).onclick=()=>
 $('treasure-tip').onclick=hintTreasure;
 $('treasure-again').onclick=()=>{if(!treasureGame)return;const progress=treasureGame.progress;startTreasure(progress,true);persistTreasure(treasureGame);$('card').scrollTop=0;$('treasure-spot-0').focus({preventScroll:true})};
 }
+markDayScript(19);

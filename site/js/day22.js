@@ -39,3 +39,4 @@ $('mouse22-calm').onclick=()=>{const game=mouse22Game;if(!game||game.done)return
 $('mouse22-again').onclick=()=>{if(!mouse22Game)return;const progress=mouse22Game.progress;startMouse22(progress,true);persistMouse22(mouse22Game);$('card').scrollTop=0;$('mouse22-scene').focus({preventScroll:true})};
 document.addEventListener('visibilitychange',()=>{const game=mouse22Game;if(!game||game.done)return;game.hidden=document.hidden===true;if(game.hidden){clearMouse22Activity(game);persistMouse22(game);renderMouse22()}else queueMouse22(game,400)});
 }
+markDayScript(22);

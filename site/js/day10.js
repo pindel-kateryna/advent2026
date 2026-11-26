@@ -204,3 +204,4 @@ const game=matchGame;if(!game)return;
 startMatch(game.progress,true);persistMatch(matchGame);$('card').scrollTop=0;matchGame.buttons[0].focus({preventScroll:true});
 };
 }
+markDayScript(10);

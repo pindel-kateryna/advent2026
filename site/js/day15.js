@@ -51,3 +51,4 @@ $('tail-line').setAttribute('d',TAIL_PATH);$('tail-fill').setAttribute('d',TAIL_
 TAIL_POINTS.forEach((point,index)=>{const button=document.createElement('button');button.id='tail-point-'+index;button.type='button';button.className='tail-point';button.style.left=point[0]/260*100+'%';button.style.top=point[1]/460*100+'%';button.textContent=String(index+1);button.onclick=()=>connectTail(index);$('tail-points').appendChild(button)});
 $('tail-again').onclick=()=>{if(!tailGame)return;const progress=tailGame.progress;startTail(progress,true);persistTail(tailGame);$('tail-point-0').focus({preventScroll:true});$('card').scrollTop=0};
 }
+markDayScript(15);

@@ -98,3 +98,4 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
 $('mirror-skip').onclick=revealMirror;
 $('mirror-again').onclick=()=>{const game=mirrorGame;if(!game)return;const progress=game.progress;startMirror(progress,true);persistMirror(mirrorGame);$('card').scrollTop=0;$('mirror-skip').focus({preventScroll:true})};
 }
+markDayScript(11);

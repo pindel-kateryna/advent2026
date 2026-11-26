@@ -38,3 +38,4 @@ for(const type of ['pointercancel','lostpointercapture'])board.addEventListener(
 $('snack-tip').onclick=()=>{const game=snackGame;if(!game||game.done)return;game.hint=!game.hint;renderSnack();$('snack-status').textContent=game.hint?'So sieht das fertige Bild aus. Blende es wieder aus, um weiterzuspielen.':'Weiter mit deinem Puzzle.'};
 $('snack-again').onclick=()=>{if(!snackGame)return;const progress=snackGame.progress;startSnack(progress,true);$('card').scrollTop=0;$('snack-tile-'+snackGame.board[snackNeighbors(snackGame.board.indexOf(8))[0]]).focus({preventScroll:true})};
 }
+markDayScript(14);

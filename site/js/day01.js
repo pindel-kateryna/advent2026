@@ -56,3 +56,4 @@ hat.addEventListener('pointerup',event=>{const game=pirateGame,drag=game&&game.d
 for(const type of ['pointercancel','lostpointercapture'])hat.addEventListener(type,()=>{if(pirateGame)pirateGame.drag=null;hat.style.transform='';$('pirate-scene').classList.remove('pirate-over')});
 $('pirate-again').onclick=()=>{const game=pirateGame;if(!game||game.busy)return;const progress=game.progress;startPirate(progress,true);persistPirate(pirateGame);$('pirate-hat').focus({preventScroll:true})};
 }
+markDayScript(1);

@@ -54,3 +54,4 @@ function initLocker(){for(const part of ['top','bottom'])for(let i=0;i<3;i++)$(`
  $('dress13-again').onclick=()=>{const g=lockerGame;if(!g)return;const p=g.progress;startLocker(p,true);persistLocker(lockerGame);$('card').scrollTop=0;$('dress13-mission').focus({preventScroll:true})};
  document.addEventListener('visibilitychange',()=>{const g=lockerGame;if(!g)return;if(document.hidden){clearDress13(g);g.busy=false;renderLocker()}else if(g.ready)queueDress13Advance(g)})
 }
+markDayScript(13);

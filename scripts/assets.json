@@ -1,65 +1,5 @@
 [
   {
-    "source": "references/original-assets/day-01/captain-andre.png",
-    "output": "site/assets/day-01/captain-andre.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 640,
-    "height": 960,
-    "alpha": false
-  },
-  {
-    "source": "references/original-assets/day-03/chocolate-bear.png",
-    "output": "site/assets/day-03/chocolate-bear.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 720,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-03/katya-bear-reveal-v2.png",
-    "output": "site/assets/day-03/katya-bear-reveal-v2.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 720,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-04/andre-flex.png",
-    "output": "site/assets/day-04/andre-flex.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 877,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-04/shaker-body.png",
-    "output": "site/assets/day-04/shaker-body.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 640,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-04/shaker-lid.png",
-    "output": "site/assets/day-04/shaker-lid.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 960,
-    "height": 320,
-    "alpha": true
-  },
-  {
     "source": "references/original-assets/day-05-illustrated/ingredient-biscuits.png",
     "output": "site/assets/day-05/ingredient-biscuits-illustrated.webp",
     "format": "webp",
@@ -370,56 +310,6 @@
     "alpha": true
   },
   {
-    "source": "references/original-assets/day-13/locker-door.png",
-    "output": "site/assets/day-13/locker-door.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 640,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-13/locker-door-flat-v2.png",
-    "output": "site/assets/day-13/locker-door-flat-v2.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 640,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-14/andre-thoughtful.png",
-    "output": "site/assets/day-14/andre-thoughtful.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 960,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-14/chocolate.png",
-    "output": "site/assets/day-14/chocolate.webp",
-    "format": "webp",
-    "maxSize": 256,
-    "quality": 88,
-    "width": 256,
-    "height": 256,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-14/dumbbell.png",
-    "output": "site/assets/day-14/dumbbell.webp",
-    "format": "webp",
-    "maxSize": 256,
-    "quality": 88,
-    "width": 256,
-    "height": 256,
-    "alpha": true
-  },
-  {
     "source": "references/original-assets/day-17/syrniki-scene.png",
     "output": "site/assets/day-17/syrniki-scene.webp",
     "format": "webp",
@@ -520,36 +410,6 @@
     "alpha": true
   },
   {
-    "source": "references/original-assets/day-13-wardrobe/dressing-room.png",
-    "output": "site/assets/day-13/dressing-room.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 720,
-    "height": 960,
-    "alpha": false
-  },
-  {
-    "source": "references/original-assets/day-13-wardrobe/andre-date.png",
-    "output": "site/assets/day-13/andre-date.webp",
-    "format": "webp",
-    "maxSize": 768,
-    "quality": 90,
-    "width": 768,
-    "height": 768,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-13-wardrobe/andre-gym.png",
-    "output": "site/assets/day-13/andre-gym.webp",
-    "format": "webp",
-    "maxSize": 768,
-    "quality": 90,
-    "width": 768,
-    "height": 768,
-    "alpha": true
-  },
-  {
     "source": "references/original-assets/day-13-wardrobe/andre-happy.png",
     "output": "site/assets/day-13/andre-happy.webp",
     "format": "webp",
@@ -568,66 +428,6 @@
     "width": 720,
     "height": 960,
     "alpha": false
-  },
-  {
-    "source": "references/original-assets/day-13-wardrobe/hanging-clothes.png",
-    "output": "site/assets/day-13/hanging-clothes.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 640,
-    "height": 960,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-13-photo-outfits/andre-base-v3.png",
-    "output": "site/assets/day-13/andre-base-v3.webp",
-    "format": "webp",
-    "maxSize": 768,
-    "quality": 90,
-    "width": 768,
-    "height": 768,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-13-photo-outfits/andre-sport-v3.png",
-    "output": "site/assets/day-13/andre-sport-v3.webp",
-    "format": "webp",
-    "maxSize": 768,
-    "quality": 90,
-    "width": 768,
-    "height": 768,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-13-photo-outfits/andre-casual-v3.png",
-    "output": "site/assets/day-13/andre-casual-v3.webp",
-    "format": "webp",
-    "maxSize": 768,
-    "quality": 90,
-    "width": 768,
-    "height": 768,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-13-photo-outfits/andre-cozy-v3.png",
-    "output": "site/assets/day-13/andre-cozy-v3.webp",
-    "format": "webp",
-    "maxSize": 768,
-    "quality": 90,
-    "width": 768,
-    "height": 768,
-    "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-13-photo-outfits/hanging-clothes-v3.png",
-    "output": "site/assets/day-13/hanging-clothes-v3.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 640,
-    "height": 960,
-    "alpha": true
   },
   {
     "source": "references/original-assets/day-13-drawn/andre-base-drawn.png",
@@ -718,15 +518,5 @@
     "width": 1440,
     "height": 480,
     "alpha": true
-  },
-  {
-    "source": "references/original-assets/day-24/christmas-safe.png",
-    "output": "site/assets/day-24/christmas-safe.webp",
-    "format": "webp",
-    "maxSize": 960,
-    "quality": 90,
-    "width": 960,
-    "height": 960,
-    "alpha": false
   }
 ]

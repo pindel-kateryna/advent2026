@@ -31,3 +31,4 @@ $('wash-step').onclick=()=>{const game=washGame;if(!game||!game.calm||game.busy|
 $('wash-again').onclick=()=>{if(!washGame)return;const progress=washGame.progress;startWash(progress,true);persistWash(washGame);$('card').scrollTop=0;$(washGame.calm?'wash-step':'wash-stop').focus({preventScroll:true})};
 document.addEventListener('visibilitychange',()=>{const game=washGame;if(!game)return;game.hidden=document.hidden===true;if(game.hidden){if(game.frame!==null)cancelAnimationFrame(game.frame);game.frame=null;persistWash(game)}else runWash(game)});
 }
+markDayScript(20);

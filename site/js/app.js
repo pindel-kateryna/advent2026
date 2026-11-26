@@ -318,28 +318,73 @@ const progress=game.progress,earned=game.earned||progress.has(7),state={...blank
 if(progress===realOpened){realMovieState=state;try{localStorage.setItem('adv26-day7',JSON.stringify(state))}catch(error){}}else previewMovieState=state;
 startMovie(progress);$('movie-lampOff').focus();
 };
+// ---------- Tage ----------
+// The one list of all 24 days. Each entry names its panel, its game (start<Name>/stop<Name>/init<Name>),
+// its card title and how to reset its preview state. Days with `file` load that script on first opening.
+const SITE_VERSION='20261126';
+const DAYS={
+1:{panel:'pirate',name:'Pirate',file:'day01',mode:'photo-mode',title:()=>PIRATE_TITLE,reset:()=>{previewPirateState=null}},
+2:{panel:'memory',name:'Memory',mode:'memory-mode',title:()=>'Das nächste Geschenk musst du dir erspielen. Finde alle vier Paare!'},
+3:{panel:'bear',name:'Bear',kind:'animation',mode:'bear-mode',title:()=>BEAR_INTRO},
+4:{panel:'elixir',name:'Elixir',file:'day04',mode:'shaker-mode',title:()=>ELIXIR_TITLE,reset:()=>{previewElixirState=null}},
+5:{panel:'lotus',name:'Lotus',mode:'lotus-mode',title:()=>LOTUS_TITLE},
+6:{panel:'massage',kind:'image',mode:'massage-mode',noTitle:true},
+7:{panel:'movie',name:'Movie',mode:'movie-mode',noTitle:true,title:()=>MOVIE_TITLE,reset:()=>{previewMovieState=blankMovie()}},
+8:{panel:'tree',name:'Tree',file:'day08',mode:'tree-mode',title:()=>TREE_TITLE,reset:()=>{previewTreeState=null}},
+9:{panel:'energy',name:'Energy',file:'day09',title:()=>ENERGY_TITLE,reset:()=>{previewEnergyState=null}},
+10:{panel:'match',name:'Match',file:'day10',title:()=>MATCH_TITLE,reset:()=>{previewMatchState=null}},
+11:{panel:'mirror',name:'Mirror',file:'day11',title:()=>MIRROR_TITLE,reset:()=>{previewMirrorState=null}},
+12:{panel:'cookie',name:'Cookie',file:'day12',title:()=>COOKIE_TITLE,reset:()=>{previewCookieState=null}},
+13:{panel:'locker',name:'Locker',file:'day13',title:()=>LOCKER_TITLE,reset:()=>{previewLockerState=null}},
+14:{panel:'snack',name:'Snack',file:'day14',title:()=>SNACK_TITLE,reset:()=>{previewSnackState=null}},
+15:{panel:'tail',name:'Tail',file:'day15',title:()=>TAIL_TITLE,reset:()=>{previewTailState=null}},
+16:{panel:'tidy',name:'Tidy',file:'day16',title:()=>TIDY_TITLE,reset:()=>{previewTidyState=null}},
+17:{panel:'syrniki',name:'Syrniki',file:'day17',title:()=>SYRNIKI_TITLE,reset:()=>{previewSyrnikiState=null}},
+18:{panel:'rocket',name:'Rocket',file:'day18',title:()=>ROCKET_TITLE,reset:()=>{previewRocketState=null}},
+19:{panel:'treasure',name:'Treasure',file:'day19',title:()=>TREASURE_TITLE,reset:()=>{previewTreasureState=null}},
+20:{panel:'wash',name:'Wash',file:'day20',title:()=>WASH_TITLE,reset:()=>{previewWashState=null}},
+21:{panel:'taste',name:'Taste',file:'day21',title:()=>TASTE_TITLE,reset:()=>{previewTasteState=null}},
+22:{panel:'mouse22',name:'Mouse22',file:'day22',title:()=>MOUSE22_TITLE,reset:()=>{previewMouse22State=null}},
+23:{panel:'cocoa',name:'Cocoa',file:'day23',title:()=>COCOA_TITLE,reset:()=>{previewCocoaState=null}},
+24:{panel:'words',name:'Words',file:'day24',title:()=>WORDS_TITLE,reset:()=>{previewWordsState=null}}};
+const dayScriptLoads=new Map();let appBooted=false;
+function dayReady(n){n=Number(n);const d=DAYS[n];return Boolean(d)&&(!d.file||loadedDayScripts.has(n))}
+// Game functions are plain global function declarations, e.g. startCocoa/stopCocoa/initCocoa.
+function dayFn(n,verb){const d=DAYS[n];if(!d||!d.name||!dayReady(n))return null;const fn=globalThis[verb+d.name];return typeof fn==='function'?fn:null}
+function stopAllDays(){for(const n in DAYS){const stop=dayFn(n,'stop');if(stop)stop()}}
+// Called by media.js when a day script finishes running (see markDayScript).
+function onDayScript(n){if(!appBooted)return;const init=dayFn(n,'init');if(init)init()}
+// Returns null when the day can open right away, otherwise a promise for its script.
+function ensureDayScript(n){if(dayReady(n)||!DAYS[n])return null;if(dayScriptLoads.has(n))return dayScriptLoads.get(n);
+const load=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=`js/${DAYS[n].file}.js?v=${SITE_VERSION}`;script.async=false;
+script.onload=()=>dayReady(n)?resolve():reject(Error('Day script did not register'));script.onerror=()=>{script.remove();dayScriptLoads.delete(n);reject(Error('Day script failed'))};document.head.appendChild(script)});
+dayScriptLoads.set(n,load);return load}
+function waitForDay(n,pending){lockCalendarScroll();openingTimers.forEach(clearTimeout);openingTimers=[];const token=openingTimers,ov=$('ov'),st=$('stage');
+stopAllDays();$('card').classList.remove('on');st.className='stage small pop';st.innerHTML=art(n-1);ov.classList.add('on','gift-loading');ov.dataset.n=n;
+$('gift-loading').hidden=false;$('gift-loading-retry').hidden=true;$('gift-loading-message').textContent='Dein Fundstück lädt …';$('gift-loading').setAttribute('aria-busy','true');$('gift-loading-close').focus({preventScroll:true});
+pending.then(()=>{if(openingTimers===token&&ov.classList.contains('on'))openDay(n)},()=>{if(openingTimers!==token||!ov.classList.contains('on'))return;$('gift-loading-retry').hidden=false;$('gift-loading').setAttribute('aria-busy','false');$('gift-loading-message').textContent='Das Fundstück konnte nicht geladen werden. Bitte versuch es noch einmal.'})}
 function arrangeGift(day){
-const kind=[6].includes(day)?'image':[3].includes(day)?'animation':[1,2,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].includes(day)?'game':'message';
-const slots={1:'pirate-task',2:'memory-task',3:'bear-task',4:'elixir-task',5:'lotus-task',7:'movie-task',8:'tree-task',9:'energy-task',10:'match-task',11:'mirror-task',12:'cookie-task',13:'locker-task',14:'snack-task',15:'tail-task',16:'tidy-task',17:'syrniki-task',18:'rocket-task',19:'treasure-task',20:'wash-task',21:'taste-task',22:'mouse22-task',23:'cocoa-task',24:'safe-task'};
-const slot=$(slots[day]||'gift-generic-task');slot.appendChild($('ch'));slot.hidden=$('ch').hidden;
+const d=DAYS[day],kind=d?d.kind||'game':'message';
+const slot=(d&&$(d.panel+'-task'))||$('gift-generic-task');slot.appendChild($('ch'));slot.hidden=$('ch').hidden;
 $('card').dataset.kind=kind;$('card').dataset.day=String(day);$('card').dataset.hasTitle=String(!$('ch').hidden);
-$('ov').classList.toggle('gift-layout',(day<=16||day===17||day===18||day===19||day===20||day===21||day===22||day===23||day===24));
+$('ov').classList.toggle('gift-layout',Boolean(d));
 $('gift-default-actions').hidden=$('yes').style.display==='none';
 }
 function setCard(n,progress){
-stopPirate();stopMemory();stopBear();stopElixir();stopLotus();stopMovie();stopTree();stopEnergy();stopMatch();stopMirror();stopCookie();stopLocker();stopSnack();stopTail();stopTidy();stopSyrniki();stopRocket();stopTreasure();stopWash();stopTaste();stopMouse22();stopCocoa();stopSafe();$('tree').hidden=n!==8;$('energy').hidden=n!==9;$('match').hidden=n!==10;$('mirror').hidden=n!==11;$('cookie').hidden=n!==12;$('locker').hidden=n!==13;$('snack').hidden=n!==14;$('tail').hidden=n!==15;$('tidy').hidden=n!==16;$('syrniki').hidden=n!==17;$('rocket').hidden=n!==18;$('treasure').hidden=n!==19;$('wash').hidden=n!==20;$('taste').hidden=n!==21;$('mouse22').hidden=n!==22;$('cocoa').hidden=n!==23;$('safe').hidden=n!==24;$('movie').hidden=n!==7;$('massage').hidden=n!==6;$('ch').hidden=n===6||n===7;$('lotus').hidden=n!==5;$('pirate').hidden=n!==1;$('bear').hidden=n!==3;$('elixir').hidden=n!==4;
+stopAllDays();for(const k in DAYS)$(DAYS[k].panel).hidden=Number(k)!==n;
+const d=DAYS[n];$('ch').hidden=Boolean(d&&d.noTitle);
 $('cn').textContent=z(n);
-$('ch').textContent=n===1?PIRATE_TITLE:n===2?'Das nächste Geschenk musst du dir erspielen. Finde alle vier Paare!':n===3?BEAR_INTRO:n===4?ELIXIR_TITLE:n===5?LOTUS_TITLE:n===7?MOVIE_TITLE:n===8?TREE_TITLE:n===9?ENERGY_TITLE:n===10?MATCH_TITLE:n===11?MIRROR_TITLE:n===12?COOKIE_TITLE:n===13?LOCKER_TITLE:n===14?SNACK_TITLE:n===15?TAIL_TITLE:n===16?TIDY_TITLE:n===17?SYRNIKI_TITLE:n===18?ROCKET_TITLE:n===19?TREASURE_TITLE:n===20?WASH_TITLE:n===21?TASTE_TITLE:n===22?MOUSE22_TITLE:n===23?COCOA_TITLE:n===24?SAFE_TITLE:D[n-1][0];
+$('ch').textContent=d&&d.title?d.title():D[n-1][0];
 $('wh').innerHTML=`<b>Dein Fund</b>${D[n-1][1]}`;$('wh').classList.remove('on');
-$('yes').style.display=n===1||n===2||n===3||n===4||n===5||n===6||n===7||n===8||n===9||n===10||n===11||n===12||n===13||n===14||n===15||n===16||n===17||n===18||n===19||n===20||n===21||n===22||n===23||n===24?'none':'block';$('memory').hidden=n!==2;
-if(n===1)startPirate(progress);if(n===2)startMemory(progress);if(n===3)startBear(progress);if(n===4)startElixir(progress);if(n===5)startLotus(progress);if(n===7)startMovie(progress);if(n===8)startTree(progress);if(n===9)startEnergy(progress);if(n===10)startMatch(progress);if(n===11)startMirror(progress);if(n===12)startCookie(progress);if(n===13)startLocker(progress);if(n===14)startSnack(progress);if(n===15)startTail(progress);if(n===16)startTidy(progress);if(n===17)startSyrniki(progress);if(n===18)startRocket(progress);if(n===19)startTreasure(progress);if(n===20)startWash(progress);if(n===21)startTaste(progress);if(n===22)startMouse22(progress);if(n===23)startCocoa(progress);if(n===24)startSafe(progress);arrangeGift(n);
+$('yes').style.display=d?'none':'block';
+const start=dayFn(n,'start');if(start)start(progress);arrangeGift(n);
 }
-function openDay(n){lockCalendarScroll();const media=loadDayMedia(n);let mediaDone=!media,mediaError=false,openingDone=false;const i=n-1,ov=$('ov'),st=$('stage'),cd=$('card'),progress=opened,first=!progress.has(n),earnsOnOpen=![1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].includes(n);
+function openDay(n){const pending=ensureDayScript(n);if(pending){waitForDay(n,pending);return}lockCalendarScroll();const media=loadDayMedia(n);let mediaDone=!media,mediaError=false,openingDone=false;const i=n-1,ov=$('ov'),st=$('stage'),cd=$('card'),progress=opened,first=!progress.has(n),earnsOnOpen=DAYS[n]?.kind==='image';
 openingTimers.forEach(clearTimeout);openingTimers=[];
 if(openingFlight){openingFlight.cancel();openingFlight=null}
 const activeOpening=openingTimers;
 $('gift-loading').hidden=true;$('gift-loading-retry').hidden=true;ov.classList.remove('gift-loading');
-st.className='stage';st.innerHTML=art(i);cd.classList.remove('on');setCard(n,progress);ov.classList.toggle('memory-mode',n===2);ov.classList.toggle('photo-mode',n===1);ov.classList.toggle('bear-mode',n===3);ov.classList.toggle('shaker-mode',n===4);ov.classList.toggle('lotus-mode',n===5);ov.classList.toggle('massage-mode',n===6);ov.classList.toggle('movie-mode',n===7);ov.classList.toggle('tree-mode',n===8);ov.classList.add('on');ov.dataset.n=n;
+st.className='stage';st.innerHTML=art(i);cd.classList.remove('on');setCard(n,progress);for(const k in DAYS)if(DAYS[k].mode)ov.classList.toggle(DAYS[k].mode,Number(k)===n);ov.classList.add('on');ov.dataset.n=n;
 const show=()=>{
 const origin=ov.classList.contains('gift-opening')&&!RM?st.getBoundingClientRect():null;
 openingDone=true;ov.classList.remove('gift-opening');st.classList.add('small','pop');
@@ -353,11 +398,11 @@ if(!first||RM){if(first&&earnsOnOpen){progress.add(n);save(progress)}show();grid
 ov.classList.add('gift-opening');beep(330,.1);st.classList.add('wob');
 openingTimers.push(setTimeout(()=>{if(openingTimers!==activeOpening)return;st.classList.add('pop');burst();beep(660,.1);beep(880,.1,.1);beep(1320,.2,.2)},650));
 openingTimers.push(setTimeout(()=>{if(openingTimers!==activeOpening)return;show();if(earnsOnOpen){progress.add(n);save(progress)}grid()},1300))}
-function closeOv(){openingTimers.forEach(clearTimeout);openingTimers=[];if(openingFlight){openingFlight.cancel();openingFlight=null}stopPirate();stopMemory();stopBear();stopElixir();stopLotus();stopMovie();stopTree();stopEnergy();stopMatch();stopMirror();stopCookie();stopLocker();stopSnack();stopTail();stopTidy();stopSyrniki();stopRocket();stopTreasure();stopWash();stopTaste();stopMouse22();stopCocoa();stopSafe();$('ov').classList.remove('on','gift-opening','memory-mode','photo-mode','bear-mode','shaker-mode','lotus-mode','massage-mode','movie-mode','tree-mode','gift-loading');$('gift-loading').hidden=true;unlockCalendarScroll()}
+function closeOv(){openingTimers.forEach(clearTimeout);openingTimers=[];if(openingFlight){openingFlight.cancel();openingFlight=null}stopAllDays();$('ov').classList.remove('on','gift-opening','gift-loading',...Object.values(DAYS).map(d=>d.mode).filter(Boolean));$('gift-loading').hidden=true;unlockCalendarScroll()}
 $('x').onclick=closeOv;$('gift-loading-close').onclick=closeOv;$('gift-loading-retry').onclick=()=>openDay(Number($('ov').dataset.n));
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&$('card').classList.contains('on'))closeOv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-$('yes').onclick=()=>{if(['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24'].includes($('ov').dataset.n))return;$('wh').classList.add('on');$('yes').style.display='none';beep(784,.12)};
+$('yes').onclick=()=>{if(DAYS[$('ov').dataset.n])return;$('wh').classList.add('on');$('yes').style.display='none';beep(784,.12)};
 $('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$('snd').innerHTML=sound?'TON<br>AN':'TON<br>AUS';beep(660,.1)};
 // ---------- Vorschau-Steuerung ----------
 function updatePreview(){
@@ -383,9 +428,11 @@ $('preview-code').setAttribute('aria-invalid','true');$('preview-code').value=''
 }
 $('preview-code').removeAttribute('aria-invalid');preview=true;closeOv();updatePreview();$('preview').focus();
 };
-$('rs').onclick=()=>{previewOpened.clear();previewMovieState=blankMovie();previewTreeState=null;previewEnergyState=null;previewMatchState=null;previewMirrorState=null;previewCookieState=null;previewPirateState=null;previewElixirState=null;previewLockerState=null;previewSnackState=null;previewTailState=null;previewTidyState=null;previewSyrnikiState=null;previewRocketState=null;previewTreasureState=null;previewWashState=null;previewMouse22State=null;previewCocoaState=null;previewSafeState=null;previewTasteState=null;grid()};
+$('rs').onclick=()=>{previewOpened.clear();for(const n in DAYS)if(dayReady(n)&&DAYS[n].reset)DAYS[n].reset();grid()};
 function boot(){document.body.dataset.t='g';document.body.classList.add('v');
 $('gl').innerHTML=Array.from({length:14},(_,k)=>`<i style="--c:${['#ffc872','#ffe9b0','#e88a6a','#fff'][k%4]};animation-delay:${(k%4)*.4}s"></i>`).join('');
 for(let k=0;k<26;k++){const e=document.createElement('i');e.className='fl';const z=3+k%3*2;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;background:#fff;opacity:${.35+Math.random()*.5};animation-name:fall;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*14}s`;document.body.appendChild(e)}
 grid()}
-applyGiftCopy();initPirate();initElixir();initTree();initEnergy();initMatch();initMirror();initCookie();initLocker();initSnack();initTail();initTidy();initSyrniki();initRocket();initTreasure();initWash();initTaste();initMouse22();initCocoa();initSafe();boot();updatePreview();setInterval(tick,1000);
+applyGiftCopy();appBooted=true;loadedDayScripts.forEach(onDayScript);boot();updatePreview();setInterval(tick,1000);
+// Fetch today's game in the background so opening it feels instant.
+if(!preview){const today=clock().day;if(DAYS[today]&&!dayReady(today))setTimeout(()=>{const load=ensureDayScript(today);if(load)load.catch(()=>{})},1500)}

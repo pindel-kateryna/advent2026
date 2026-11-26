@@ -7,29 +7,10 @@
 <title>Honeys Adventskalender</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261126-treasure19">
-<script defer src="js/media.js?v=20261121-mouse22"></script>
-<script defer src="js/content.js?v=20261126-treasure19"></script>
-<script defer src="js/day01.js?v=20261121-mouse22"></script>
-<script defer src="js/day04.js?v=20261121-mouse22"></script>
-<script defer src="js/day08.js?v=20261121-mouse22"></script>
-<script defer src="js/day09.js?v=20261121-mouse22"></script>
-<script defer src="js/day10.js?v=20261121-mouse22"></script>
-<script defer src="js/day11.js?v=20261121-mouse22"></script>
-<script defer src="js/day12.js?v=20261121-mouse22"></script>
-<script defer src="js/day13.js?v=20261123-wardrobe13-drawn4"></script>
-<script defer src="js/day14.js?v=20261121-mouse22"></script>
-<script defer src="js/day15.js?v=20261121-mouse22"></script>
-<script defer src="js/day16.js?v=20261123-cocoa23"></script>
-<script defer src="js/day17.js?v=20261121-mouse22"></script>
-<script defer src="js/day18.js?v=20261121-faster18"></script>
-<script defer src="js/day19.js?v=20261126-treasure19"></script>
-<script defer src="js/day20.js?v=20261121-faster20"></script>
-<script defer src="js/day21.js?v=20261121-taste21-art2"></script>
-<script defer src="js/day22.js?v=20261121-mouse22"></script>
-<script defer src="js/day23.js?v=20261123-cocoa23-clean"></script>
-<script defer src="js/day24.js?v=20261124-safe24"></script>
-<script defer src="js/app.js?v=20261126-treasure19"></script>
+<link rel="stylesheet" href="css/styles.css?v=20261126">
+<script defer src="js/media.js?v=20261126"></script>
+<script defer src="js/content.js?v=20261126"></script>
+<script defer src="js/app.js?v=20261126"></script>
 </head>
 <body>
 <div class="wrap">
@@ -408,13 +389,15 @@
 <div class="gift-actions" id="cocoa-again-actions" hidden><button class="btn gift-repeat" id="cocoa-again" type="button">Nochmal spielen</button></div>
 <div hidden aria-hidden="true"><img data-src="assets/day-23/cocoa-sprites.webp" alt="" width="960" height="320" decoding="async"></div>
 </section>
-<section class="safe gift-panel" id="safe" aria-label="Drei Rätsel für den Weihnachtscode" hidden>
-<div class="gift-task" id="safe-task"></div><p class="gift-instruction" id="safe-intro">Drei Rätsel. Ein letzter Weihnachtscode.</p>
-<div class="safe-lock"><span class="gift-progress" id="safe-progress">0 / 3</span><div class="safe-code" id="safe-code" role="img" aria-label="Drei unbekannte Ziffern"><span id="safe-digit-0" aria-hidden="true">·</span><span id="safe-digit-1" aria-hidden="true">·</span><span id="safe-digit-2" aria-hidden="true">·</span></div></div>
-<div class="safe-scene" id="safe-scene"><img class="safe-room" data-src="assets/day-24/christmas-safe.webp" alt="Ein kleiner Tresor neben der Weihnachtsbaum-Ecke unserer gemütlichen Stube" width="960" height="960" draggable="false" decoding="async"><div class="safe-cavity" aria-hidden="true"><div class="safe-package" id="safe-package" hidden></div></div><div class="safe-door" id="safe-door" aria-hidden="true"><svg viewBox="300 448 397 393" focusable="false"><image id="safe-door-image" width="1000" height="1000"/></svg></div><div class="safe-effects" id="safe-effects" aria-hidden="true"></div></div>
-<div class="safe-puzzle" id="safe-puzzle"><h3 id="safe-question" tabindex="-1"></h3><div id="safe-puzzle-art"></div><div class="safe-choices" id="safe-choices" role="group" aria-labelledby="safe-question"><button class="safe-choice" id="safe-choice-0" type="button"></button><button class="safe-choice" id="safe-choice-1" type="button"></button><button class="safe-choice" id="safe-choice-2" type="button"></button><button class="safe-choice" id="safe-choice-3" type="button" hidden></button></div><div class="gift-actions"><button class="gift-hint" id="safe-tip" type="button">Ein kleiner Tipp?</button></div></div>
-<p class="safe-status" id="safe-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<div class="gift-reward safe-reward" id="safe-reward" tabindex="-1" hidden><h2>Ein letztes Detail, das alles zusammenhält.</h2><p>Öffne dein Päckchen Nummer 24.</p><p>Frohe Weihnachten, mein Honey!</p></div><div class="gift-actions" id="safe-again-actions" hidden><button class="btn gift-repeat" id="safe-again" type="button">Nochmal spielen</button></div>
+<section class="words gift-panel" id="words" aria-label="Neun Erinnerungen an unser Jahr finden" hidden>
+<div class="gift-task" id="words-task"></div><p class="gift-instruction" id="words-instruction">Neun Erinnerungen an unser Jahr verstecken sich im Buchstabensalat – waagerecht oder senkrecht.</p>
+<p class="gift-progress" id="words-progress">0 / 9</p>
+<div class="words-wrap"><div class="words-board" id="words-board" role="group" aria-label="Buchstabenfeld mit 14 mal 14 Buchstaben"></div><div class="words-effects" id="words-effects" aria-hidden="true"></div></div>
+<p class="words-status" id="words-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<ul class="words-list" id="words-list" aria-label="Gesuchte Wörter"></ul>
+<div class="gift-actions" id="words-controls"><button class="gift-hint" id="words-tip" type="button">Ein kleiner Tipp?</button></div>
+<div class="gift-reward" id="words-reward" tabindex="-1" hidden><h2>Was für ein Jahr!</h2><p>Öffne dein Päckchen Nummer 24.</p><p>Frohe Weihnachten, mein Honey!</p></div>
+<div class="gift-actions" id="words-again-actions" hidden><button class="btn gift-repeat" id="words-again" type="button">Nochmal spielen</button></div>
 </section>
 <div class="gift-actions" id="gift-default-actions"><button class="btn" id="yes">Ja, unbedingt 💛</button></div>
 <div class="where gift-reward" id="wh"></div>
