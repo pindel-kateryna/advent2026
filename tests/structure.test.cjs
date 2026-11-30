@@ -29,7 +29,7 @@ test('every static and dynamic asset reference resolves inside the public site',
 
 test('the public folder contains only runtime files and prepared images', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/assets.json'), 'utf8'));
-  const expected = new Set(['index.html', 'css/styles.css', 'js/content.js', 'js/app.js', 'js/media.js', 'js/day01.js', 'js/day04.js', 'js/day08.js', 'js/day09.js', 'js/day10.js', 'js/day11.js', 'js/day12.js', 'js/day13.js', 'js/day14.js', 'js/day15.js', 'js/day16.js', 'js/day17.js', 'js/day18.js', 'js/day19.js', 'js/day20.js', 'js/day21.js', 'js/day22.js', 'js/day23.js', 'js/day24.js', ...manifest.map(item => item.output.slice('site/'.length))]);
+  const expected = new Set(['index.html', 'css/styles.css', 'js/content.js', 'js/app.js', 'js/media.js', 'js/gift-layout.js', 'js/gift-layout.js', 'js/day01.js', 'js/day04.js', 'js/day08.js', 'js/day09.js', 'js/day10.js', 'js/day11.js', 'js/day12.js', 'js/day13.js', 'js/day14.js', 'js/day15.js', 'js/day16.js', 'js/day17.js', 'js/day18.js', 'js/day19.js', 'js/day20.js', 'js/day21.js', 'js/day22.js', 'js/day23.js', 'js/day24.js', ...manifest.map(item => item.output.slice('site/'.length))]);
   function walk(dir) {
     for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
       const file = path.join(dir, item.name);
@@ -48,7 +48,7 @@ test('content loads before the app and every copy placeholder has a value', () =
   const game = setup();
   for (const node of game.document.querySelectorAll('[data-copy]')) assert(node.textContent.length > 0, node.dataset.copy);
   const copy = game.run('COPY.movieInvitationCopy');
-  assert.equal(copy, 'Du suchst den Film aus. Gekuschelt wird sowieso. Such dein Päckchen Nummer 07.');
+  assert.equal(copy, 'Du suchst den Film aus. Gekuschelt wird sowieso.');
 });
 
 test('document IDs are unique and the elixir mask references the inline SVG', () => {
@@ -61,7 +61,7 @@ test('document IDs are unique and the elixir mask references the inline SVG', ()
 
 test('WebP assets retain alpha, record dimensions and fit the resolution budget', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/assets.json'), 'utf8'));
-  assert.equal(manifest.length, 52);
+  assert.equal(manifest.length, 56);
   for (const item of manifest) {
     assert.equal(item.format, 'webp');
     const bytes=fs.readFileSync(path.join(ROOT,item.output));

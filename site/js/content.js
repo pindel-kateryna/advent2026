@@ -61,11 +61,11 @@ const COPY={
   "lotusInstructions": "Finde die richtige Reihenfolge! Zieh die Zutaten auf den Teller oder tippe sie an.",
   "lotusTouchGuide": "Zum Ziehen kurz gedrückt halten.",
   "lotusVoucherTitle": "Ein süßes Versprechen",
-  "lotusVoucherCopy": "Ein bisschen knusprig, ein bisschen cremig und mit ganz viel Liebe. Was dahintersteckt? Das verrät dir dein Päckchen Nummer 05.",
+  "lotusVoucherCopy": "Ein bisschen knusprig, ein bisschen cremig und mit ganz viel Liebe.",
   "movieInstructions": "Drei kleine Handgriffe fehlen noch. Findest du sie?",
   "movieScreenLabel": "Unser Filmabend",
   "movieInvitationTitle": "Unser Filmabend ist bereit 🤎",
-  "movieInvitationCopy": "Du suchst den Film aus. Gekuschelt wird sowieso. Such dein Päckchen Nummer 07."
+  "movieInvitationCopy": "Du suchst den Film aus. Gekuschelt wird sowieso."
 };
 
 const ENERGY_TITLE='Neue Energie für Andre! ⚡';

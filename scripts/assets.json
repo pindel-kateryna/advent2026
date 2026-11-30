@@ -518,5 +518,45 @@
     "width": 1440,
     "height": 480,
     "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-19/treasure-island.png",
+    "output": "site/assets/day-19/treasure-island.webp",
+    "format": "webp",
+    "maxSize": 960,
+    "quality": 90,
+    "width": 960,
+    "height": 960,
+    "alpha": false
+  },
+  {
+    "source": "references/original-assets/day-19/treasure-pieces.png",
+    "output": "site/assets/day-19/treasure-pieces.webp",
+    "format": "webp",
+    "maxSize": 1440,
+    "quality": 90,
+    "width": 1440,
+    "height": 480,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-21-sort/christmas-bottle.png",
+    "output": "site/assets/day-21/christmas-bottle.webp",
+    "format": "webp",
+    "maxSize": 640,
+    "quality": 88,
+    "width": 640,
+    "height": 640,
+    "alpha": true
+  },
+  {
+    "source": "references/original-assets/day-21-sort/surprise-egg.png",
+    "output": "site/assets/day-21/surprise-egg.webp",
+    "format": "webp",
+    "maxSize": 640,
+    "quality": 88,
+    "width": 640,
+    "height": 640,
+    "alpha": true
   }
 ]

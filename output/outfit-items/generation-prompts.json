@@ -1,0 +1,180 @@
+{
+  "tool": "built-in image_gen",
+  "items": [
+    {
+      "index": 0,
+      "outfit": 1,
+      "name": "grey-jacket",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-c9ebfbd4-53b0-4e91-975d-a8afcb5df60b.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: light heather grey wool-like short zip-front jacket, pointed shirt collar, relaxed boxy fit, long sleeves, understated welt side pockets. Jacket only, zipped closed. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 1,
+      "outfit": 1,
+      "name": "white-tshirt",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-74467427-25d0-4de4-9a9c-0f440598222f.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: plain white cotton short-sleeve crewneck T-shirt, relaxed fit. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 2,
+      "outfit": 1,
+      "name": "black-trousers",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-6c0b5af1-df07-4431-ae0f-33e677b72560.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: black relaxed wide-leg tailored pleated trousers, full length, waistband with belt loops, NO belt. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 3,
+      "outfit": 1,
+      "name": "black-belt",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-96e57322-7d2b-48a0-bdd5-d587794ddb7a.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: black leather belt with simple dark rectangular metal buckle, laid in an elegant horizontal loose curve. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 4,
+      "outfit": 1,
+      "name": "black-shoes",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-e63c6771-736b-4cdb-bce3-4aff6ce586bb.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: pair of black leather chunky low lace-up derby shoes, apron-toe detail, thick black soles, three-quarter product view. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 5,
+      "outfit": 1,
+      "name": "silver-chain",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-a89bd307-3d4f-4d11-b3a1-25ba61901cc1.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: thin silver chain necklace seen at neckline, simple delicate curb chain without pendant, complete closed oval. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 6,
+      "outfit": 2,
+      "name": "navy-jacket",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-c1cfc5a1-4d11-4c17-b17c-56013bd9b2f8.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: very dark navy wool short utility jacket, stand collar, two large chest flap patch pockets, silver snap front, slightly boxy fit and drawcord hem. Jacket alone, closed. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 7,
+      "outfit": 2,
+      "name": "denim-shirt",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-b2454173-2d92-4812-8ca7-c72ed3bf80ce.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: medium washed blue denim button-front shirt, long sleeves, classic pointed collar, subtle faded texture, relaxed fit. Shirt only, closed. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 8,
+      "outfit": 2,
+      "name": "white-tshirt",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-86b28110-85e1-4c15-8a3c-d49e513d1cd8.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: plain white cotton short-sleeve crewneck T-shirt worn under denim shirt. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 9,
+      "outfit": 2,
+      "name": "light-blue-jeans",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-ee8d8422-c599-49ae-93a9-1e16aff5ef47.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: light washed blue straight relaxed full-length jeans, five pockets, gentle fading, no distressing. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 10,
+      "outfit": 2,
+      "name": "tan-shoes",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-e4ce909f-1249-4cc8-8653-bfe9773aa60f.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: pair of tan brown suede low lace-up moc-toe shoes, thick tan lug soles, three-quarter product view. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 11,
+      "outfit": 3,
+      "name": "taupe-coat",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-9b23f94b-be60-401e-9fdb-6ec4e85e5316.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: long taupe grey-brown wool overcoat, notch lapels, relaxed straight silhouette below knee length, single-breasted front and welt pockets. Coat only, front open naturally, no inner garments. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 12,
+      "outfit": 3,
+      "name": "black-hoodie",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-21f8b7b2-f45e-4912-b276-5ad0bc52c750.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: plain black oversized pullover hoodie, substantial hood, kangaroo pocket, long sleeves and ribbed cuffs, NO other garments. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 13,
+      "outfit": 3,
+      "name": "white-tshirt",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-4e9a26ac-a17f-416e-8fb7-f15c638b2e60.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: plain white relaxed short-sleeve cotton crewneck T-shirt, slightly longer hem. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 14,
+      "outfit": 3,
+      "name": "black-trousers",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-47af7a93-306b-49c5-9724-b0011af74004.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: black relaxed wide straight-leg tailored full-length trousers, subtle front pleats, NO belt. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 15,
+      "outfit": 3,
+      "name": "grey-sneakers",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-604b23d6-22fc-478b-a026-2964d260f789.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: pair of grey suede and white low retro sneakers with dark side stripes, white laces and dark gum soles, three-quarter product view. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 16,
+      "outfit": 3,
+      "name": "black-cap",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-f87baf9d-108d-4e1a-91a5-10b065604730.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: plain black curved-brim baseball cap, no invented logos, three-quarter front view. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 17,
+      "outfit": 3,
+      "name": "black-glasses",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-99919224-727a-4f75-aff8-4f5dc518a600.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: black thick softly rounded rectangular eyeglass frames, clear lenses, front three-quarter product view, transparent through lenses. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 18,
+      "outfit": 3,
+      "name": "black-tote",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-623e6426-3e93-4481-9c65-a759a5cd57d4.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: large plain soft black canvas shoulder tote bag with two long handles, generous rectangular body, no logos, front product view. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 19,
+      "outfit": 4,
+      "name": "navy-cap",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-4083dc66-227a-4901-94c8-ae689eaf37ba.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: dark navy baseball cap, curved brim, small white CELINE embroidery correctly readable rather than mirror-reversed, front three-quarter product view. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 20,
+      "outfit": 4,
+      "name": "olive-vest",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-4484ba33-13dd-453a-82d9-37bb97b98c8b.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: muted light olive khaki puffer vest, large horizontal quilted baffles, high padded stand collar, front zipper and side pockets. Sleeveless vest ONLY, closed, no shirt or body. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 21,
+      "outfit": 4,
+      "name": "olive-shirt",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-3c218a23-fdb2-40fa-ae39-ea9572664844.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: olive khaki cotton long-sleeve overshirt, pointed collar, large matching light olive buttons, softly washed fabric, relaxed fit. Shirt alone, closed. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 22,
+      "outfit": 4,
+      "name": "white-tshirt",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-ea3bafa1-dfc2-402b-96a2-f513ff765233.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: plain white cotton short-sleeve crewneck T-shirt, relaxed fit. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 23,
+      "outfit": 4,
+      "name": "cream-trousers",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-ad410b1d-2506-47ee-b07c-6e60f286fe2b.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: ecru cream relaxed wide straight-leg full-length trousers, soft textured cotton twill, waistband and subtle front pleats. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    },
+    {
+      "index": 24,
+      "outfit": 4,
+      "name": "grey-sneakers",
+      "source": "/Users/katyapindel/.codex/generated_images/01a20e71-8697-7701-8413-ec8a0eb9dd9e/exec-a65e5ce6-08c5-4997-9aad-d64aaff6a1a6.png",
+      "prompt": "Use case: product-mockup. The attached screenshot is a clothing design reference only. Recreate ONLY the specified SINGLE wardrobe item as a complete standalone photorealistic e-commerce product cutout for a fashion lookbook. Item: pair of grey suede and white retro low sneakers, black three side stripes, white laces, dark soles, three-quarter product view. Match the reference color, material, cut and visible construction details faithfully; reconstruct obscured portions conservatively. Remove person, body, hands, mannequin, hanger, phone, room, screenshot UI and all other clothes/accessories. Apparel: straight-on front view, naturally shaped empty garment with gentle volume, full item including sleeves and hem; shoes/accessories: specified product view. Centered, fully visible with generous small transparent margin, studio-soft neutral illumination, crisp fabric/material detail. Actual transparent alpha PNG background, no ground, no cast shadow, no opaque backdrop, no checkerboard drawn in image, no labels/captions. Exactly one item category per image (shoes as one pair)."
+    }
+  ]
+}

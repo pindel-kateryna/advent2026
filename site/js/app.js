@@ -29,6 +29,28 @@ const day=preview?24:k<20261201?0:k>20261224?25:b.day;
 const now=Date.UTC(b.year,b.month-1,b.day,b.hour,b.minute,b.second);
 const tgt=day===0?Date.UTC(2026,11,1):day<24?Date.UTC(2026,11,day+1):null;
 return{day,ms:tgt?tgt-now:null}}
+// A single celebration after all gifts are earned; preview has its own acknowledgement.
+let finaleTimer=null,previewFinaleSeen=false,realFinaleSeen=false;
+try{realFinaleSeen=localStorage.getItem('adv26-finale-seen')==='1'}catch(error){}
+function allGiftsComplete(progress=opened){return Array.from({length:24},(_,i)=>i+1).every(day=>progress.has(day))}
+function syncCalendarFinale(){
+clearTimeout(finaleTimer);finaleTimer=null;
+const complete=allGiftsComplete();$('finale-reopen').hidden=!complete;
+if(!complete||!(preview? !previewFinaleSeen:!realFinaleSeen)||!$('calendar-finale').hidden)return;
+const progress=opened;
+finaleTimer=setTimeout(()=>{finaleTimer=null;if(opened===progress&&allGiftsComplete(progress))showCalendarFinale()},2200);
+}
+function showCalendarFinale(){
+if(!allGiftsComplete())return;
+clearTimeout(finaleTimer);finaleTimer=null;closeOv();lockCalendarScroll();
+$('calendar-finale').hidden=false;$('calendar-page').setAttribute('inert','');$('ov').setAttribute('inert','');$('finale-sparks').innerHTML='';
+if(preview)previewFinaleSeen=true;else{realFinaleSeen=true;try{localStorage.setItem('adv26-finale-seen','1')}catch(error){}}
+if(!RM)for(let i=0;i<36;i++){const spark=document.createElement('i');spark.style.cssText=`--x:${8+Math.random()*84}%;--y:${8+Math.random()*84}%;--delay:${(i%12)*.12}s;--turn:${i*47}deg;--size:${4+i%4*2}px`;$('finale-sparks').appendChild(spark)}
+$('finale-close').focus({preventScroll:true});beep(660,.18);beep(880,.2,.18);beep(1320,.35,.4);
+}
+function closeCalendarFinale(){
+$('calendar-finale').hidden=true;$('calendar-page').removeAttribute('inert');$('ov').removeAttribute('inert');$('finale-sparks').innerHTML='';unlockCalendarScroll();$('finale-reopen').focus({preventScroll:true});
+}
 // ---------- Kalender ----------
 function grid(){const {day}=clock();const G=$('grid');G.innerHTML='';let cur=null,ri=-1;const rows=theme==='b'?[1,2,3,4,5,6,3]:null;if(rows)G.insertAdjacentHTML('beforeend','<svg class="star" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd36b" d="M3 0h1v1H3zM2 1h3v1H2zM0 2h7v1H0zM1 3h5v1H1zM1 4h2v1H1zM4 4h2v1H4z"/></svg>');
 for(let n=1;n<=24;n++){const i=n-1,b=document.createElement('button');
@@ -36,7 +58,7 @@ const st=n>day?'lock':opened.has(n)?'done':'ready';
 b.className='tile px '+st;b.dataset.n=n;
 b.setAttribute('aria-label',st==='lock'?`Fundstück ${n}, noch gesperrt`:st==='done'?`Fundstück ${n}, schon geöffnet`:`Fundstück ${n}, bereit zum Öffnen`);
 b.innerHTML=`<span class="num">${z(n)}</span>`+art(i);
-b.onclick=()=>tap(n,b);if(rows){if(!cur||cur.children.length>=rows[ri]){ri++;cur=document.createElement('div');cur.className='row';G.appendChild(cur)}cur.appendChild(b)}else G.appendChild(b)}}
+b.onclick=()=>tap(n,b);if(rows){if(!cur||cur.children.length>=rows[ri]){ri++;cur=document.createElement('div');cur.className='row';G.appendChild(cur)}cur.appendChild(b)}else G.appendChild(b)}syncCalendarFinale()}
 function tick(){const {day,ms}=clock(),lab=$('lab'),s=$('segs');
 if(preview){lab.className='lab';lab.textContent='Vorschau · Alle 24 Päckchen zum Ausprobieren';s.innerHTML='';return}
 if(day===25){lab.className='fin';lab.textContent=FIN;s.innerHTML='';return}
@@ -321,7 +343,7 @@ startMovie(progress);$('movie-lampOff').focus();
 // ---------- Tage ----------
 // The one list of all 24 days. Each entry names its panel, its game (start<Name>/stop<Name>/init<Name>),
 // its card title and how to reset its preview state. Days with `file` load that script on first opening.
-const SITE_VERSION='20261126';
+const SITE_VERSION='20261130-day21-sort';
 const DAYS={
 1:{panel:'pirate',name:'Pirate',file:'day01',mode:'photo-mode',title:()=>PIRATE_TITLE,reset:()=>{previewPirateState=null}},
 2:{panel:'memory',name:'Memory',mode:'memory-mode',title:()=>'Das nächste Geschenk musst du dir erspielen. Finde alle vier Paare!'},
@@ -368,7 +390,7 @@ const d=DAYS[day],kind=d?d.kind||'game':'message';
 const slot=(d&&$(d.panel+'-task'))||$('gift-generic-task');slot.appendChild($('ch'));slot.hidden=$('ch').hidden;
 $('card').dataset.kind=kind;$('card').dataset.day=String(day);$('card').dataset.hasTitle=String(!$('ch').hidden);
 $('ov').classList.toggle('gift-layout',Boolean(d));
-$('gift-default-actions').hidden=$('yes').style.display==='none';
+$('gift-default-actions').hidden=$('yes').style.display==='none';syncGiftLayout(day);
 }
 function setCard(n,progress){
 stopAllDays();for(const k in DAYS)$(DAYS[k].panel).hidden=Number(k)!==n;
@@ -391,7 +413,7 @@ openingDone=true;ov.classList.remove('gift-opening');st.classList.add('small','p
 if(!mediaDone||mediaError){ov.classList.add('gift-loading');$('gift-loading').hidden=false;$('gift-loading-retry').hidden=!mediaError;$('gift-loading-message').textContent=mediaError?'Die Bilder konnten nicht geladen werden. Bitte versuch es noch einmal.':'Dein Fundstück lädt …';$('gift-loading').setAttribute('aria-busy',String(!mediaError));$('gift-loading-close').focus({preventScroll:true});return}
 ov.classList.remove('gift-loading');$('gift-loading').hidden=true;cd.classList.add('on');
 if(origin){const target=st.getBoundingClientRect();openingFlight=st.animate([{transform:`translate(${origin.left-target.left}px,${origin.top-target.top}px)`},{transform:'translate(0,0)'}],{duration:500,easing:'cubic-bezier(.22,.68,0,1)'})}
-$('x').focus()
+cd.scrollTop=0;$('x').focus({preventScroll:true})
 };
 if(media)media.then(()=>{if(openingTimers!==activeOpening)return;mediaDone=true;if(openingDone)show()},()=>{if(openingTimers!==activeOpening)return;mediaError=true;if(openingDone)show()});
 if(!first||RM){if(first&&earnsOnOpen){progress.add(n);save(progress)}show();grid();return}
@@ -401,7 +423,8 @@ openingTimers.push(setTimeout(()=>{if(openingTimers!==activeOpening)return;show(
 function closeOv(){openingTimers.forEach(clearTimeout);openingTimers=[];if(openingFlight){openingFlight.cancel();openingFlight=null}stopAllDays();$('ov').classList.remove('on','gift-opening','gift-loading',...Object.values(DAYS).map(d=>d.mode).filter(Boolean));$('gift-loading').hidden=true;unlockCalendarScroll()}
 $('x').onclick=closeOv;$('gift-loading-close').onclick=closeOv;$('gift-loading-retry').onclick=()=>openDay(Number($('ov').dataset.n));
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&$('card').classList.contains('on'))closeOv()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+$('finale-close').onclick=closeCalendarFinale;$('finale-reopen').onclick=showCalendarFinale;
+document.addEventListener('keydown',e=>{if(!$('calendar-finale').hidden){if(e.key==='Escape')closeCalendarFinale();else if(e.key==='Tab'){e.preventDefault();$('finale-close').focus({preventScroll:true})}return}if(e.key==='Escape')closeOv()});
 $('yes').onclick=()=>{if(DAYS[$('ov').dataset.n])return;$('wh').classList.add('on');$('yes').style.display='none';beep(784,.12)};
 $('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$('snd').innerHTML=sound?'TON<br>AN':'TON<br>AUS';beep(660,.1)};
 // ---------- Vorschau-Steuerung ----------
@@ -428,11 +451,11 @@ $('preview-code').setAttribute('aria-invalid','true');$('preview-code').value=''
 }
 $('preview-code').removeAttribute('aria-invalid');preview=true;closeOv();updatePreview();$('preview').focus();
 };
-$('rs').onclick=()=>{previewOpened.clear();for(const n in DAYS)if(dayReady(n)&&DAYS[n].reset)DAYS[n].reset();grid()};
+$('rs').onclick=()=>{previewFinaleSeen=false;previewOpened.clear();for(const n in DAYS)if(dayReady(n)&&DAYS[n].reset)DAYS[n].reset();grid()};
 function boot(){document.body.dataset.t='g';document.body.classList.add('v');
 $('gl').innerHTML=Array.from({length:14},(_,k)=>`<i style="--c:${['#ffc872','#ffe9b0','#e88a6a','#fff'][k%4]};animation-delay:${(k%4)*.4}s"></i>`).join('');
 for(let k=0;k<26;k++){const e=document.createElement('i');e.className='fl';const z=3+k%3*2;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;background:#fff;opacity:${.35+Math.random()*.5};animation-name:fall;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*14}s`;document.body.appendChild(e)}
 grid()}
-applyGiftCopy();appBooted=true;loadedDayScripts.forEach(onDayScript);boot();updatePreview();setInterval(tick,1000);
+applyGiftCopy();initGiftLayout();appBooted=true;loadedDayScripts.forEach(onDayScript);boot();updatePreview();setInterval(tick,1000);
 // Fetch today's game in the background so opening it feels instant.
 if(!preview){const today=clock().day;if(DAYS[today]&&!dayReady(today))setTimeout(()=>{const load=ensureDayScript(today);if(load)load.catch(()=>{})},1500)}
